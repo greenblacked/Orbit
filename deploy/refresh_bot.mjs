@@ -62,13 +62,24 @@ function matchesRun(e, run, jobs) {
       run.path !== '.github/workflows/routeros-version.yml' ||
       !['master', 'dev'].includes(run.head_branch) ||
       !['schedule', 'workflow_dispatch'].includes(run.event) ||
-      run.status !== 'completed' || run.conclusion !== 'success') return false;
+      run.status !== 'completed') return false;
   const tested = Date.parse(e.testedAt);
   if (!(tested >= Date.parse(run.created_at) && tested <= Date.parse(run.updated_at))) return false;
-  return Array.isArray(jobs) && jobs.some((job) =>
-    job.name === 'Check, test, and propose RouterOS bump' && job.conclusion === 'success' &&
-    job.steps?.some((step) => step.name === 'Test candidate on RouterOS CHR' &&
-      step.conclusion === 'success'));
+  const job = Array.isArray(jobs) && jobs.find((entry) =>
+    entry.name === 'Check, test, and propose RouterOS bump');
+  if (!Array.isArray(job?.steps)) return false;
+  const passed = (name) => job.steps.some((step) =>
+    step.name === name && step.conclusion === 'success');
+  if (!passed('Test candidate on RouterOS CHR')) return false;
+  if (run.conclusion === 'success' && job.conclusion === 'success') return true;
+
+  // The producer writes and pushes the evidence before opening its PR. A manual merge
+  // can land that same file on dev even when GitHub rejected the automated PR.
+  const publication = job.steps.find((step) => step.name === 'Open bump pull request');
+  return run.conclusion === 'failure' && job.conclusion === 'failure' &&
+    passed('Bump version and documentation') && passed('Commit bump branch') &&
+    publication?.conclusion === 'failure' && job.steps.every((step) =>
+      step === publication || ['success', 'skipped'].includes(step.conclusion));
 }
 
 export function orbitResult(e, version = e?.version) {
