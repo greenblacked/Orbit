@@ -128,7 +128,7 @@ describe('the Apple adapter', () => {
     assert.equal(apple.id, 'apple-developer-releases');
     assert.equal(apple.vendor, 'apple');
     assert.deepEqual(apple.urls, [FEED_URL]);
-    assert.equal(FEED_URL, 'https://developer.apple.com/news/releases/rss/releases.rss');
+    assert.equal(FEED_URL, 'https://developer.apple.com/news/releases/rss/');
     assert.equal(apple.parse, parseFeed);
   });
 });
