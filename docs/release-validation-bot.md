@@ -18,7 +18,10 @@ In ops-toolbox, a new stable RouterOS candidate is tested under CHR and emits a 
 evidence file with the bump PR. Once reviewed and merged to its dev branch, Orbit reads
 that version-specific file from an immutable commit, verifies the matching upstream
 workflow run and successful CHR step through the public GitHub API, and records WARN
-with physical hardware explicitly UNTESTED. Existing manually reviewed results are
+with physical hardware explicitly UNTESTED. If opening the automated bump PR failed,
+Orbit can import the manually merged evidence when the CHR test, evidence generation and
+branch push all succeeded and PR publication was the only failed step in that job.
+Existing manually reviewed results are
 never overwritten. Missing, invalid or unavailable evidence does not imply firmware
 compatibility. This path does not require a cross-repository secret.
 
