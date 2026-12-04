@@ -9,7 +9,7 @@ import { field, isHttpsOn, parseDate, rssItems, sortReleases } from '../releases
 
 export const ID = 'apple-developer-releases';
 export const VENDOR = 'apple';
-export const FEED_URL = 'https://developer.apple.com/news/releases/rss/releases.rss';
+export const FEED_URL = 'https://developer.apple.com/news/releases/rss/';
 export const FAMILIES = familyIds(VENDOR);
 
 const TITLE_RE = new RegExp(
