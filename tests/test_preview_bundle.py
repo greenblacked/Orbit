@@ -40,7 +40,7 @@ def test_the_output_is_one_file_under_five_megabytes(preview):
 
 def test_every_page_of_the_build_is_in_the_file(text, built):
     routes = re.findall(r'<template data-route="([^"]+)"', text)
-    assert routes == ["/", "/about/", "/compare/", "/timeline/", "/404.html"], (
+    assert routes == ["/", "/about/", "/compare/", "/solar/", "/timeline/", "/404.html"], (
         "front page, the rest, then the 404"
     )
     assert len(list(built.rglob("*.html"))) == len(routes)
@@ -1085,7 +1085,7 @@ def tour(browser, bundle_file, until=None) -> dict[str, dict[str, list[str]]]:
     the policy violations. ``until`` is a page function to wait for on each route before the
     reads, for an event the caller knows will come."""
     routes = re.findall(r'<template data-route="([^"]+)"', bundle_file.read_text(encoding="utf-8"))
-    assert routes == ["/", "/about/", "/compare/", "/timeline/", "/404.html"]
+    assert routes == ["/", "/about/", "/compare/", "/solar/", "/timeline/", "/404.html"]
     report = {}
     for theme in THEMES:
         context = browser.new_context(viewport={"width": 1280, "height": 800})

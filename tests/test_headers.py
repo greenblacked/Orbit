@@ -98,7 +98,7 @@ def test_data_is_cached_for_five_minutes():
 
 def test_pages_and_root_files_get_no_cache_rule():
     # Pages keep the platform default and revalidate, so a release shows at once.
-    for path in ("/", "/about/", "/compare/", "/timeline/", "/404.html", "/og.png"):
+    for path in ("/", "/about/", "/compare/", "/solar/", "/timeline/", "/404.html", "/og.png"):
         assert "Cache-Control" not in applied(path), path
 
 

@@ -45,7 +45,7 @@ LEGAL = (
     "Steam, Steam Deck and SteamOS are trademarks and/or registered trademarks of Valve "
     "Corporation."
 )
-PAGES = ["/", "/timeline/", "/compare/", "/about/"]
+PAGES = ["/", "/timeline/", "/compare/", "/about/", "/solar/"]
 RECORD = """
 window.__csp = [];
 document.addEventListener("securitypolicyviolation", (e) => {

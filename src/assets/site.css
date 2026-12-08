@@ -2180,3 +2180,49 @@ html[data-theme="reactor"] .orbit-card { border-radius: 0; }
   border-left: 3px solid var(--ink);
   padding-left: 0.75rem;
 }
+
+/* Solar page: an orrery. Motion is in solar.js, so this block has no animation. */
+.solar-page .title { margin-bottom: 0.5rem; }
+.solar-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+.solar-bar .pill { margin-top: 0; }
+.solar-speed {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.solar-speed input { flex: 1 1 8rem; min-width: 0; min-height: 2.75rem; }
+.solar-stage {
+  height: min(70vh, 40rem);
+  min-height: 16rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #07080e;
+}
+.solar-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.solar-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.solar-pick {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+.solar-pick[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.solar-card { margin-top: 1rem; padding: 1.25rem; border-radius: 1rem; background: var(--card); }
+.solar-card h2 { margin-top: 0.25rem; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.solar-card p { margin-top: 0.5rem; }
+.solar-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; margin-top: 0.75rem; }
+.solar-facts dt { color: var(--muted); }
+html[data-theme="reactor"] .solar-stage,
+html[data-theme="reactor"] .solar-pick,
+html[data-theme="reactor"] .solar-card { border-radius: 0; }
