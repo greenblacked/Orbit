@@ -1,0 +1,32 @@
+{
+  "vendor": "mikrotik",
+  "family": "RouterOS",
+  "build": "7.25.3",
+  "version": "7.25.3",
+  "stage": "release",
+  "status": "warn",
+  "checks": [
+    {
+      "name": "RouterOS CHR x86_64 boots under QEMU/KVM",
+      "status": "pass",
+      "detail": "Official 7.25.3 CHR image SHA-256 verified; system resource reports RouterOS 7.25.3, build time 2026-12-07 12:09:26."
+    },
+    {
+      "name": "RouterOS CHR integration suite",
+      "status": "pass",
+      "detail": "75 passed, 9 expected failures, 7 warnings, 10 subtests passed in 532.23 seconds; ops-toolbox GitHub Actions run 48386820699, job 148599463673, commit 037b5db7ec684adbae3f6ab711b107e96f32a214."
+    },
+    {
+      "name": "Physical hAP ax2 Qualcomm Wi-Fi, WPA3 and RouterBOOT",
+      "status": "untested",
+      "detail": "CHR is x86_64 virtual hardware; no physical hAP ax2 test was performed."
+    },
+    {
+      "name": "Home management bridge, guest/IoT isolation and DoH configuration",
+      "status": "untested",
+      "detail": "The CHR suite does not reproduce a physical home router configuration or independently validate CVE fixes."
+    }
+  ],
+  "testedAt": "2026-12-09T19:40:38Z",
+  "runner": "GitHub Actions ops-toolbox run 48386820699 (QEMU/KVM x86_64 CHR)"
+}
