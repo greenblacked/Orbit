@@ -39,5 +39,11 @@ still apply after the PR opens.
 A failed refresh opens a deduplicated issue; investigate, close it and retry manually.
 The workflow becomes scheduled only after it reaches the default branch.
 
-A later, separately approved GitHub App integration can remove the manual workflow
-approval where policy permits. No automatic merges or physical router upgrades.
+A pull request opened with the built-in token waits for the owner to approve its
+PR-event workflows. To remove that wait, give the bot its own GitHub App: create an App
+with repository permissions **Contents: read** and **Pull requests: write** and no others,
+install it on this repository only, then set the repository variable
+`ORBIT_BOT_CLIENT_ID` to its Client ID and the secret `ORBIT_BOT_PRIVATE_KEY` to a private
+key. The propose job then opens the PR with a short-lived App token, so its checks start
+at once and the Actions setting above is no longer needed. Without the variable, the bot
+uses the built-in token as before. No automatic merges or physical router upgrades.
