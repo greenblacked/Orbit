@@ -468,7 +468,7 @@
       "build": "26C5047e",
       "title": "macOS 27.3 beta 2 (26C5047e)",
       "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11162026c",
+      "url": "https://developer.apple.com/news/releases/release-20261116c/",
       "source": "apple-developer-releases"
     },
     {
@@ -482,7 +482,7 @@
       "build": "24K5298d",
       "title": "tvOS 27.3 beta 2 (24K5298d)",
       "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11162026d",
+      "url": "https://developer.apple.com/news/releases/release-20261116d/",
       "source": "apple-developer-releases"
     },
     {
@@ -496,7 +496,7 @@
       "build": "24N5298d",
       "title": "visionOS 27.3 beta 2 (24N5298d)",
       "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11162026e",
+      "url": "https://developer.apple.com/news/releases/release-20261116e/",
       "source": "apple-developer-releases"
     },
     {
@@ -510,7 +510,7 @@
       "build": "24S5296d",
       "title": "watchOS 27.3 beta 2 (24S5296d)",
       "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11162026f",
+      "url": "https://developer.apple.com/news/releases/release-20261116f/",
       "source": "apple-developer-releases"
     },
     {
@@ -542,62 +542,6 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261116c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "26C5047e",
-      "title": "macOS 27.3 beta 2 (26C5047e)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261116d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "24K5298d",
-      "title": "tvOS 27.3 beta 2 (24K5298d)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261116e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "24N5298d",
-      "title": "visionOS 27.3 beta 2 (24N5298d)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261116f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "24S5296d",
-      "title": "watchOS 27.3 beta 2 (24S5296d)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116f/",
-      "source": "apple-developer-releases"
-    },
-    {
       "id": "https://store.steampowered.com/news/app/1675200#steamos-3.10.0-preview",
       "vendor": "valve",
       "family": "SteamOS",
@@ -614,20 +558,6 @@
     },
     {
       "id": "https://developer.apple.com/news/releases/?id=11132026a",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24K157",
-      "title": "tvOS 27.2.1 (24K157)",
-      "date": "2026-11-13T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11132026a",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261113a/",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.2.1",
@@ -711,7 +641,7 @@
       "build": "24B91034",
       "title": "iOS 27.2.1 (24B91034)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026a",
+      "url": "https://developer.apple.com/news/releases/release-20261109a/",
       "source": "apple-developer-releases"
     },
     {
@@ -725,7 +655,7 @@
       "build": "24B156",
       "title": "iOS 27.2.1 (24B156)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026b",
+      "url": "https://developer.apple.com/news/releases/release-20261109b/",
       "source": "apple-developer-releases"
     },
     {
@@ -739,7 +669,7 @@
       "build": "24B156",
       "title": "iPadOS 27.2.1 (24B156)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026c",
+      "url": "https://developer.apple.com/news/releases/release-20261109c/",
       "source": "apple-developer-releases"
     },
     {
@@ -753,7 +683,7 @@
       "build": "26B131",
       "title": "macOS 27.2.1 (26B131)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026d",
+      "url": "https://developer.apple.com/news/releases/release-20261109d/",
       "source": "apple-developer-releases"
     },
     {
@@ -767,7 +697,7 @@
       "build": "24N124",
       "title": "visionOS 27.2.1 (24N124)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026e",
+      "url": "https://developer.apple.com/news/releases/release-20261109e/",
       "source": "apple-developer-releases"
     },
     {
@@ -781,7 +711,7 @@
       "build": "24S132",
       "title": "watchOS 27.2.1 (24S132)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026f",
+      "url": "https://developer.apple.com/news/releases/release-20261109f/",
       "source": "apple-developer-releases"
     },
     {
@@ -795,7 +725,7 @@
       "build": "23H131",
       "title": "iPadOS 26.7.3 (23H131)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026g",
+      "url": "https://developer.apple.com/news/releases/release-20261109g/",
       "source": "apple-developer-releases"
     },
     {
@@ -809,137 +739,11 @@
       "build": "22H390",
       "title": "iOS 18.7.12 (22H390)",
       "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026h",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=11092026i",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "18.7.12",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H390",
-      "title": "iPadOS 18.7.12 (22H390)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11092026i",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B91034",
-      "title": "iOS 27.2.1 (24B91034)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109b/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B156",
-      "title": "iOS 27.2.1 (24B156)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109c/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B156",
-      "title": "iPadOS 27.2.1 (24B156)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109d/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "26B131",
-      "title": "macOS 27.2.1 (26B131)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24N124",
-      "title": "visionOS 27.2.1 (24N124)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.2.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24S132",
-      "title": "watchOS 27.2.1 (24S132)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109g/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.7.3",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23H131",
-      "title": "iPadOS 26.7.3 (23H131)",
-      "date": "2026-11-09T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261109g/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261109h/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "18.7.12",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H390",
-      "title": "iOS 18.7.12 (22H390)",
-      "date": "2026-11-09T18:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261109h/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261109i/",
+      "id": "https://developer.apple.com/news/releases/?id=11092026i",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "18.7.12",
@@ -963,7 +767,7 @@
       "build": "24C5037i",
       "title": "iOS 27.3 beta (24C5037i)",
       "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026a",
+      "url": "https://developer.apple.com/news/releases/release-20261103a/",
       "source": "apple-developer-releases"
     },
     {
@@ -977,7 +781,7 @@
       "build": "24C5037i",
       "title": "iPadOS 27.3 beta (24C5037i)",
       "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026b",
+      "url": "https://developer.apple.com/news/releases/release-20261103b/",
       "source": "apple-developer-releases"
     },
     {
@@ -991,7 +795,7 @@
       "build": "26C5035r",
       "title": "macOS 27.3 beta (26C5035r)",
       "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026c",
+      "url": "https://developer.apple.com/news/releases/release-20261103c/",
       "source": "apple-developer-releases"
     },
     {
@@ -1005,7 +809,7 @@
       "build": "24K5286g",
       "title": "tvOS 27.3 beta (24K5286g)",
       "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026d",
+      "url": "https://developer.apple.com/news/releases/release-20261103d/",
       "source": "apple-developer-releases"
     },
     {
@@ -1019,95 +823,11 @@
       "build": "24N5286r",
       "title": "visionOS 27.3 beta (24N5286r)",
       "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026e",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=11032026f",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "24S5284h",
-      "title": "watchOS 27.3 beta (24S5284h)",
-      "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=11032026f",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261103a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "24C5037i",
-      "title": "iOS 27.3 beta (24C5037i)",
-      "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261103a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261103b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "24C5037i",
-      "title": "iPadOS 27.3 beta (24C5037i)",
-      "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261103b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261103c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "26C5035r",
-      "title": "macOS 27.3 beta (26C5035r)",
-      "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261103c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261103d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "24K5286g",
-      "title": "tvOS 27.3 beta (24K5286g)",
-      "date": "2026-11-03T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261103d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261103e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": null,
-      "build": "24N5286r",
-      "title": "visionOS 27.3 beta (24N5286r)",
-      "date": "2026-11-03T18:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261103e/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261103f/",
+      "id": "https://developer.apple.com/news/releases/?id=11032026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.3",
@@ -1207,7 +927,7 @@
       "build": "24B91020",
       "title": "iOS 27.2 (24B91020)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026a",
+      "url": "https://developer.apple.com/news/releases/release-20261026a/",
       "source": "apple-developer-releases"
     },
     {
@@ -1221,7 +941,7 @@
       "build": "24B119",
       "title": "iOS 27.2 (24B119)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026b",
+      "url": "https://developer.apple.com/news/releases/release-20261026b/",
       "source": "apple-developer-releases"
     },
     {
@@ -1235,7 +955,7 @@
       "build": "24B119",
       "title": "iPadOS 27.2 (24B119)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026c",
+      "url": "https://developer.apple.com/news/releases/release-20261026c/",
       "source": "apple-developer-releases"
     },
     {
@@ -1249,7 +969,7 @@
       "build": "26B123",
       "title": "macOS 27.2 (26B123)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026d",
+      "url": "https://developer.apple.com/news/releases/release-20261026d/",
       "source": "apple-developer-releases"
     },
     {
@@ -1263,7 +983,7 @@
       "build": "24K122",
       "title": "tvOS 27.2 (24K122)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026e",
+      "url": "https://developer.apple.com/news/releases/release-20261026e/",
       "source": "apple-developer-releases"
     },
     {
@@ -1277,7 +997,7 @@
       "build": "24N120",
       "title": "visionOS 27.2 (24N120)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026f",
+      "url": "https://developer.apple.com/news/releases/release-20261026f/",
       "source": "apple-developer-releases"
     },
     {
@@ -1291,7 +1011,7 @@
       "build": "24S118",
       "title": "watchOS 27.2 (24S118)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026g",
+      "url": "https://developer.apple.com/news/releases/release-20261026g/",
       "source": "apple-developer-releases"
     },
     {
@@ -1305,7 +1025,7 @@
       "build": "23H128",
       "title": "iPadOS 26.7.2 (23H128)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026h",
+      "url": "https://developer.apple.com/news/releases/release-20261026h/",
       "source": "apple-developer-releases"
     },
     {
@@ -1319,151 +1039,11 @@
       "build": "22H384",
       "title": "iOS 18.7.11 (22H384)",
       "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026i",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=10262026j",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "18.7.11",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H384",
-      "title": "iPadOS 18.7.11 (22H384)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10262026j",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B91020",
-      "title": "iOS 27.2 (24B91020)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026b/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B119",
-      "title": "iOS 27.2 (24B119)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026c/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24B119",
-      "title": "iPadOS 27.2 (24B119)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026d/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "26B123",
-      "title": "macOS 27.2 (26B123)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026e/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24K122",
-      "title": "tvOS 27.2 (24K122)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026f/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24N120",
-      "title": "visionOS 27.2 (24N120)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026g/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24S118",
-      "title": "watchOS 27.2 (24S118)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026g/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026h/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.7.2",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23H128",
-      "title": "iPadOS 26.7.2 (23H128)",
-      "date": "2026-10-26T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261026h/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261026i/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "18.7.11",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H384",
-      "title": "iOS 18.7.11 (22H384)",
-      "date": "2026-10-26T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261026i/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261026j/",
+      "id": "https://developer.apple.com/news/releases/?id=10262026j",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "18.7.11",
@@ -1592,7 +1172,7 @@
       "build": "24B115",
       "title": "iOS 27.2 RC (24B115)",
       "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026a",
+      "url": "https://developer.apple.com/news/releases/release-20261019a/",
       "source": "apple-developer-releases"
     },
     {
@@ -1606,7 +1186,7 @@
       "build": "24B115",
       "title": "iPadOS 27.2 RC (24B115)",
       "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026b",
+      "url": "https://developer.apple.com/news/releases/release-20261019b/",
       "source": "apple-developer-releases"
     },
     {
@@ -1620,7 +1200,7 @@
       "build": "26B118",
       "title": "macOS 27.2 RC (26B118)",
       "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026c",
+      "url": "https://developer.apple.com/news/releases/release-20261019c/",
       "source": "apple-developer-releases"
     },
     {
@@ -1634,7 +1214,7 @@
       "build": "24K120",
       "title": "tvOS 27.2 RC (24K120)",
       "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026d",
+      "url": "https://developer.apple.com/news/releases/release-20261019d/",
       "source": "apple-developer-releases"
     },
     {
@@ -1648,95 +1228,11 @@
       "build": "24N118",
       "title": "visionOS 27.2 RC (24N118)",
       "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026e",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=10192026f",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24S116",
-      "title": "watchOS 27.2 RC (24S116)",
-      "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10192026f",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261019a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24B115",
-      "title": "iOS 27.2 RC (24B115)",
-      "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261019a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261019b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24B115",
-      "title": "iPadOS 27.2 RC (24B115)",
-      "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261019b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261019c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "26B118",
-      "title": "macOS 27.2 RC (26B118)",
-      "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261019c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261019d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24K120",
-      "title": "tvOS 27.2 RC (24K120)",
-      "date": "2026-10-19T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261019d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261019e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24N118",
-      "title": "visionOS 27.2 RC (24N118)",
-      "date": "2026-10-19T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261019e/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261019f/",
+      "id": "https://developer.apple.com/news/releases/?id=10192026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.2",
@@ -1951,7 +1447,7 @@
       "build": "24B5099f",
       "title": "iOS 27.2 beta 3 (24B5099f)",
       "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026a",
+      "url": "https://developer.apple.com/news/releases/release-20261005a/",
       "source": "apple-developer-releases"
     },
     {
@@ -1965,7 +1461,7 @@
       "build": "24B5099f",
       "title": "iPadOS 27.2 beta 3 (24B5099f)",
       "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026b",
+      "url": "https://developer.apple.com/news/releases/release-20261005b/",
       "source": "apple-developer-releases"
     },
     {
@@ -1979,7 +1475,7 @@
       "build": "26B5101f",
       "title": "macOS 27.2 beta 3 (26B5101f)",
       "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026c",
+      "url": "https://developer.apple.com/news/releases/release-20261005c/",
       "source": "apple-developer-releases"
     },
     {
@@ -1993,7 +1489,7 @@
       "build": "24K5103f",
       "title": "tvOS 27.2 beta 3 (24K5103f)",
       "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026d",
+      "url": "https://developer.apple.com/news/releases/release-20261005d/",
       "source": "apple-developer-releases"
     },
     {
@@ -2007,95 +1503,11 @@
       "build": "24N5103f",
       "title": "visionOS 27.2 beta 3 (24N5103f)",
       "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026e",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=10052026f",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "24S5101f",
-      "title": "watchOS 27.2 beta 3 (24S5101f)",
-      "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=10052026f",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261005a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "24B5099f",
-      "title": "iOS 27.2 beta 3 (24B5099f)",
-      "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261005a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261005b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "24B5099f",
-      "title": "iPadOS 27.2 beta 3 (24B5099f)",
-      "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261005b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261005c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "26B5101f",
-      "title": "macOS 27.2 beta 3 (26B5101f)",
-      "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261005c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261005d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "24K5103f",
-      "title": "tvOS 27.2 beta 3 (24K5103f)",
-      "date": "2026-10-05T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261005d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261005e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.2",
-      "major": 27,
-      "stage": "beta",
-      "beta": 3,
-      "build": "24N5103f",
-      "title": "visionOS 27.2 beta 3 (24N5103f)",
-      "date": "2026-10-05T18:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261005e/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261005f/",
+      "id": "https://developer.apple.com/news/releases/?id=10052026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.2",
@@ -2164,20 +1576,6 @@
       "build": "24R365",
       "title": "watchOS 27.0.1 (24R365)",
       "date": "2026-09-28T20:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026e",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260928e/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.0.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24R365",
-      "title": "watchOS 27.0.1 (24R365)",
-      "date": "2026-09-28T20:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260928e/",
       "source": "apple-developer-releases"
     },
@@ -2192,7 +1590,7 @@
       "build": "24A446",
       "title": "iOS 27.0.1 (24A446)",
       "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026a",
+      "url": "https://developer.apple.com/news/releases/release-20260928a/",
       "source": "apple-developer-releases"
     },
     {
@@ -2206,7 +1604,7 @@
       "build": "24A446",
       "title": "iPadOS 27.0.1 (24A446)",
       "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026b",
+      "url": "https://developer.apple.com/news/releases/release-20260928b/",
       "source": "apple-developer-releases"
     },
     {
@@ -2220,7 +1618,7 @@
       "build": "26A434",
       "title": "macOS 27.0.1 (26A434)",
       "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026c",
+      "url": "https://developer.apple.com/news/releases/release-20260928c/",
       "source": "apple-developer-releases"
     },
     {
@@ -2234,81 +1632,11 @@
       "build": "24M372",
       "title": "visionOS 27.0.1 (24M372)",
       "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026d",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=09282026f",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.7.1",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23H30",
-      "title": "iPadOS 26.7.1 (23H30)",
-      "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09282026f",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260928a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.0.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24A446",
-      "title": "iOS 27.0.1 (24A446)",
-      "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260928a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260928b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.0.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24A446",
-      "title": "iPadOS 27.0.1 (24A446)",
-      "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260928b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260928c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.0.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "26A434",
-      "title": "macOS 27.0.1 (26A434)",
-      "date": "2026-09-28T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260928c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260928d/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.0.1",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24M372",
-      "title": "visionOS 27.0.1 (24M372)",
-      "date": "2026-09-28T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260928d/",
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260928f/",
+      "id": "https://developer.apple.com/news/releases/?id=09282026f",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.7.1",
@@ -2620,7 +1948,7 @@
       "build": "24J361",
       "title": "tvOS 27.0 (24J361)",
       "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09142026d",
+      "url": "https://developer.apple.com/news/releases/release-20260914d/",
       "source": "apple-developer-releases"
     },
     {
@@ -2634,7 +1962,7 @@
       "build": "24R364",
       "title": "watchOS 27.0 (24R364)",
       "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09142026f",
+      "url": "https://developer.apple.com/news/releases/release-20260914f/",
       "source": "apple-developer-releases"
     },
     {
@@ -2680,20 +2008,6 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260914d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24J361",
-      "title": "tvOS 27.0 (24J361)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914d/",
-      "source": "apple-developer-releases"
-    },
-    {
       "id": "https://developer.apple.com/news/releases/release-20260914e/",
       "vendor": "apple",
       "family": "visionOS",
@@ -2705,20 +2019,6 @@
       "title": "visionOS 27.0 (24M362)",
       "date": "2026-09-14T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260914e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260914f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24R364",
-      "title": "watchOS 27.0 (24R364)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914f/",
       "source": "apple-developer-releases"
     },
     {
@@ -2776,7 +2076,7 @@
       "build": "23H24",
       "title": "iPadOS 26.7 (23H24)",
       "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09092026g",
+      "url": "https://developer.apple.com/news/releases/release-20260909g/",
       "source": "apple-developer-releases"
     },
     {
@@ -2864,49 +2164,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260909g/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.7",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23H24",
-      "title": "iPadOS 26.7 (23H24)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909g/",
-      "source": "apple-developer-releases"
-    },
-    {
       "id": "https://developer.apple.com/news/releases/?id=09082026a",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "26.6.2",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G90",
-      "title": "iOS 26.6.2 (23G90)",
-      "date": "2026-09-08T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09082026a",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/?id=09082026b",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.6.2",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G90",
-      "title": "iPadOS 26.6.2 (23G90)",
-      "date": "2026-09-08T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=09082026b",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260908a/",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6.2",
@@ -2920,7 +2178,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260908b/",
+      "id": "https://developer.apple.com/news/releases/?id=09082026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6.2",
@@ -3142,7 +2400,7 @@
       "build": "23O780",
       "title": "visionOS 26.6.1 (23O780)",
       "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=08172026i",
+      "url": "https://developer.apple.com/news/releases/release-20260817i/",
       "source": "apple-developer-releases"
     },
     {
@@ -3156,7 +2414,7 @@
       "build": "25G83",
       "title": "macOS 26.6.2 (25G83)",
       "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=08172026j",
+      "url": "https://developer.apple.com/news/releases/release-20260817j/",
       "source": "apple-developer-releases"
     },
     {
@@ -3170,7 +2428,7 @@
       "build": "22H374",
       "title": "iOS 18.7.10 (22H374)",
       "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=08172026k",
+      "url": "https://developer.apple.com/news/releases/release-20260817k/",
       "source": "apple-developer-releases"
     },
     {
@@ -3184,7 +2442,7 @@
       "build": "22H374",
       "title": "iPadOS 18.7.10 (22H374)",
       "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=08172026l",
+      "url": "https://developer.apple.com/news/releases/release-20260817l/",
       "source": "apple-developer-releases"
     },
     {
@@ -3297,62 +2555,6 @@
       "title": "iPadOS 26.6.1 (23G83)",
       "date": "2026-08-17T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260817h/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817i/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "26.6.1",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23O780",
-      "title": "visionOS 26.6.1 (23O780)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817i/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817j/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "26.6.2",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "25G83",
-      "title": "macOS 26.6.2 (25G83)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817j/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817k/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "18.7.10",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H374",
-      "title": "iOS 18.7.10 (22H374)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817k/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817l/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "18.7.10",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H374",
-      "title": "iPadOS 18.7.10 (22H374)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817l/",
       "source": "apple-developer-releases"
     },
     {
@@ -3535,7 +2737,7 @@
       "build": "23L773",
       "title": "tvOS 26.6 (23L773)",
       "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=07272026d",
+      "url": "https://developer.apple.com/news/releases/release-20260727d/",
       "source": "apple-developer-releases"
     },
     {
@@ -3549,7 +2751,7 @@
       "build": "23U67",
       "title": "watchOS 26.6 (23U67)",
       "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=07272026f",
+      "url": "https://developer.apple.com/news/releases/release-20260727f/",
       "source": "apple-developer-releases"
     },
     {
@@ -3595,20 +2797,6 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260727d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23L773",
-      "title": "tvOS 26.6 (23L773)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727d/",
-      "source": "apple-developer-releases"
-    },
-    {
       "id": "https://developer.apple.com/news/releases/release-20260727e/",
       "vendor": "apple",
       "family": "visionOS",
@@ -3620,20 +2808,6 @@
       "title": "visionOS 26.6 (23O770)",
       "date": "2026-07-27T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260727e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260727f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23U67",
-      "title": "watchOS 26.6 (23U67)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727f/",
       "source": "apple-developer-releases"
     },
     {
@@ -4798,7 +3972,7 @@
       "build": "21H461",
       "title": "iPadOS 17.7.11 (21H461)",
       "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=05112026i",
+      "url": "https://developer.apple.com/news/releases/release-20260511i/",
       "source": "apple-developer-releases"
     },
     {
@@ -4812,7 +3986,7 @@
       "build": "20H392",
       "title": "iOS 16.7.16 (20H392)",
       "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=05112026j",
+      "url": "https://developer.apple.com/news/releases/release-20260511j/",
       "source": "apple-developer-releases"
     },
     {
@@ -4826,7 +4000,7 @@
       "build": "20H392",
       "title": "iPadOS 16.7.16 (20H392)",
       "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=05112026k",
+      "url": "https://developer.apple.com/news/releases/release-20260511k/",
       "source": "apple-developer-releases"
     },
     {
@@ -4840,7 +4014,7 @@
       "build": "19H422",
       "title": "iOS 15.8.8 (19H422)",
       "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=05112026l",
+      "url": "https://developer.apple.com/news/releases/release-20260511l/",
       "source": "apple-developer-releases"
     },
     {
@@ -4854,7 +4028,7 @@
       "build": "19H422",
       "title": "iPadOS 15.8.8 (19H422)",
       "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/?id=05112026m",
+      "url": "https://developer.apple.com/news/releases/release-20260511m/",
       "source": "apple-developer-releases"
     },
     {
@@ -4967,76 +4141,6 @@
       "title": "iPadOS 18.7.9 (22H355)",
       "date": "2026-05-11T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260511h/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511i/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "17.7.11",
-      "major": 17,
-      "stage": "release",
-      "beta": null,
-      "build": "21H461",
-      "title": "iPadOS 17.7.11 (21H461)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511i/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511j/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "16.7.16",
-      "major": 16,
-      "stage": "release",
-      "beta": null,
-      "build": "20H392",
-      "title": "iOS 16.7.16 (20H392)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511j/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511k/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "16.7.16",
-      "major": 16,
-      "stage": "release",
-      "beta": null,
-      "build": "20H392",
-      "title": "iPadOS 16.7.16 (20H392)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511k/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511l/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "15.8.8",
-      "major": 15,
-      "stage": "release",
-      "beta": null,
-      "build": "19H422",
-      "title": "iOS 15.8.8 (19H422)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511l/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511m/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "15.8.8",
-      "major": 15,
-      "stage": "release",
-      "beta": null,
-      "build": "19H422",
-      "title": "iPadOS 15.8.8 (19H422)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511m/",
       "source": "apple-developer-releases"
     },
     {

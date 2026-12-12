@@ -10,7 +10,7 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { FAMILIES } from '../deploy/families.js';
-import { MAX_RELEASES_PER_SOURCE, SUMMARY_MAX, cleanSummary } from '../deploy/releases.js';
+import { MAX_RELEASES_PER_SOURCE, SUMMARY_MAX, cleanSummary, mergeReleases } from '../deploy/releases.js';
 import { SOURCES } from '../deploy/sources/index.js';
 import {
   DEFAULT_ACCEPT,
@@ -21,6 +21,11 @@ import {
 
 const script = fileURLToPath(new URL('../deploy/snapshot_releases.mjs', import.meta.url));
 const snapshotFile = fileURLToPath(new URL('../src/data/releases.json', import.meta.url));
+
+it('ships a release snapshot without Apple permalink aliases', () => {
+  const { releases } = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+  assert.equal(mergeReleases([], releases).length, releases.length);
+});
 
 describe('deploy/snapshot_releases.mjs', () => {
   it('parses', () => {
