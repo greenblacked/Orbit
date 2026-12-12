@@ -19,7 +19,7 @@ Exempt, because they are not working branches: the long-lived branches `main` an
 
 1. Branch from `dev`: `git switch -c feat/my-change dev`.
 2. Make the change and run the checks below.
-3. Open a pull request into `dev`, one change per pull request, and fill in the template. `ci` and `security` must be green and every review thread answered.
+3. Open a pull request into `dev`, one change per pull request, and fill in the template. `ci`, `security` and `attribution` must be green and every review thread answered.
 4. When a batch is ready, the owner promotes `dev` to `main` with a pull request and a merge commit, never a squash. The push to `main` uploads a Preview at `https://stage.orbit.szolotov.com`, behind Cloudflare Access and for the owner only. There is no `stage` branch.
 5. The owner releases from `main` with the **Cut release** workflow. Nothing else deploys production. Only the owner merges.
 
@@ -47,6 +47,7 @@ The browser tests need Playwright and a Chromium: `python -m pip install --requi
 - A change to the pipeline (`.github/workflows/`, `deploy/`, `scripts/check_*.py`) is its own commit and its own pull request.
 - Sign-off (the Developer Certificate of Origin) is not required. By contributing you agree that your work is released under the [MIT licence](LICENSE).
 - Commits carry your name and nobody else's: no tool attribution, no generated-by footers.
+- The `attribution` check (`.github/workflows/attribution.yml`) enforces this on every pull request. It removes a generated-by footer, a tool co-author trailer or a session link from the description by itself, and fails while a tool's name remains in the title, the description or any commit message. It never rewrites a commit: reword it with `git rebase -i` and force-push your branch. `scripts/check_attribution.py` is the whole rule.
 
 ## Other things to know
 
