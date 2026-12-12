@@ -47,7 +47,9 @@ The browser tests need Playwright and a Chromium: `python -m pip install --requi
 - A change to the pipeline (`.github/workflows/`, `deploy/`, `scripts/check_*.py`) is its own commit and its own pull request.
 - Sign-off (the Developer Certificate of Origin) is not required. By contributing you agree that your work is released under the [MIT licence](LICENSE).
 - Commits carry your name and nobody else's: no tool attribution, no generated-by footers.
-- The `attribution` check (`.github/workflows/attribution.yml`) enforces this on every pull request. It removes a generated-by footer, a tool co-author trailer or a session link from the description by itself, and fails while a tool's name remains in the title, the description or any commit message. It never rewrites a commit: reword it with `git rebase -i` and force-push your branch. `scripts/check_attribution.py` is the whole rule.
+- The `attribution` check scans pull request titles, descriptions and commit messages. It ignores review comments and skips the description on Dependabot updates.
+- For same-repository changes into `dev` or `main`, the write job runs `scripts/check_attribution.py` from the target commit. It removes recognized credit lines and checks for concurrent edits before saving. Forks and branches without that script get read-only validation.
+- Edit the title or description to clear a finding. The workflow never rewrites history. To reword your own feature commit, use `git rebase -i` on the appropriate range and `git push --force-with-lease` after checking the remote tip.
 
 ## Other things to know
 

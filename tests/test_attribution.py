@@ -7,9 +7,11 @@ footer of its own and the public-safety scan has nothing to find in it.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
+import textwrap
 
 import pytest
 from helpers import REPO, load_script
@@ -26,6 +28,39 @@ SESSION = TOOL + "-Session: https://example.com/session_1"
 EDITOR = "Cur" + "sor"
 EDITOR_FOOTER = "Generated " + "with " + EDITOR
 EDITOR_TRAILER = "Co-" + "Authored-By: " + EDITOR + " <agent@example.com>"
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        EDITOR_FOOTER,
+        "Generated " + "with " + EDITOR.lower(),
+        "Co-" + "Authored-By: " + EDITOR + " <cursoragent@cursor.com>",
+        "<!-- " + TOOL.lower() + "-code-attribution -->",
+        "https://" + TOOL.lower() + ".ai/code/session_1",
+    ],
+)
+def test_credit_is_removed_from_body_and_reported_in_title_and_commit(line):
+    body = "Fix.\n\n---\n" + line
+    assert gate.scrub(body) == "Fix."
+    found = gate.check({"title": line, "body": body}, [{"sha": "1234", "message": line}])
+    assert [f.where for f in found] == ["title", "description", "commit 1234"]
+    assert all(f.footer for f in found)
+
+
+def test_scrub_preserves_names_in_human_credits_and_ui_terms():
+    credit = "Co-" + "Authored-By: " + TOOL + " Martin <cm@example.org>"
+    body = "Fix the text cursor position.\n\n" + credit
+    assert gate.scrub(body + "\n" + FOOTER) == body
+    assert gate.check({"body": body}, [{"message": credit}]) == []
+
+
+@pytest.mark.parametrize("marker", ["~~~", "```"])
+def test_examples_and_ambiguous_prose_are_preserved_for_review(marker):
+    text = "Generated " + "by the importer from " + TOOL + " data."
+    example = f"{marker}text\n{FOOTER}\n{marker}\n{text}"
+    assert gate.scrub(example + "\n---\n" + ROBOT_FOOTER) == example
+    assert gate.check({"body": example}, [])
 
 
 @pytest.mark.parametrize(
@@ -185,9 +220,51 @@ def test_only_the_scrub_can_write_and_only_on_a_pull_request_from_this_repositor
     assert "pull-requests: write" in scrub
     assert "github.event.pull_request.head.repo.full_name == github.repository" in scrub
     assert "github.event.pull_request.user.login != 'dependabot[bot]'" in scrub
+    assert "ref: ${{ github.event.pull_request.base.sha }}" in scrub
+    assert "github.base_ref == 'dev' || github.base_ref == 'main'" in scrub
     check = WORKFLOW.split("\n  attribution:\n", 1)[1]
     assert "pull-requests: read" in check and "write" not in check
     assert "needs: scrub" in check and "if: always()" in check
+    assert "SCRUB_RESULT: ${{ needs.scrub.result }}" in check
+
+
+@pytest.mark.parametrize("mode", ["clean", "dirty", "edited", "bootstrap"])
+def test_scrub_job_only_patches_the_current_body(tmp_path, mode):
+    """Exercise the actual workflow shell with a local stand-in for the pulls API."""
+    body = "Fix.\r\n\r\n" + HUMAN_TRAILER
+    if mode != "bootstrap":
+        (tmp_path / "scripts").mkdir()
+        (tmp_path / "scripts/check_attribution.py").write_bytes(
+            (REPO / "scripts/check_attribution.py").read_bytes()
+        )
+    initial = body if mode == "clean" else body + "\r\n---\r\n" + FOOTER
+    latest = initial if mode != "edited" else initial + "\nNew edit"
+    for name, value in [("first", initial), ("latest", latest)]:
+        (tmp_path / name).write_text(json.dumps({"body": value}))
+    stub = """
+    gh() {
+      case "$*" in
+        "api repos/o/r/pulls/7") cat first; cp latest first ;;
+        "api --method PATCH repos/o/r/pulls/7 --input "*" --silent") cp "$6" patch ;;
+        *) exit 9 ;;
+      esac
+    }
+    """
+    shell = textwrap.dedent(job("scrub").split("        run: |\n", 1)[1])
+    result = subprocess.run(  # noqa: S603 - fixed workflow shell and stub
+        ["bash", "-c", stub + shell],  # noqa: S607 - use bash from PATH
+        cwd=tmp_path,
+        env={"PATH": os.environ["PATH"], "REPO": "o/r", "PR_NUMBER": "7"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    patch = tmp_path / "patch"
+    if mode == "dirty":
+        assert json.loads(patch.read_text()) == {"body": body}
+    else:
+        assert not patch.exists()
 
 
 def test_the_required_check_is_named_attribution_and_reads_the_live_description():

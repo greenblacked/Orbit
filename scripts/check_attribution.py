@@ -65,21 +65,26 @@ FOOTER_MENTION = re.compile(
 # The agent instructions file is imported by name, so a commit that edits it says so.
 EXEMPT = re.compile(r"(?i)(?<![\w./-])(?:\./)?CLAUDE\.md\b")
 
-# The shapes a footer line takes. A line is stripped only when it has one of these
-# shapes and also names a tool, so an ordinary sentence is never removed.
-FOOTER_SHAPES = (
-    # "Generated with ...", "Created by ...", optionally after an emoji or emphasis.
-    re.compile(
-        r"(?i)^[\W_]*(?:generated|created|written|authored|made|built|assisted|produced)"
-        r"\s+(?:with|by|using|in)\b"
-    ),
-    # A co-author trailer. A human co-author has no tool name in it and stays.
-    re.compile(r"(?i)^\s*co-authored-by\s*:"),
-    # A session trailer such as "Tool-Session: <url>".
-    re.compile(r"(?i)^\s*[a-z-]*session[a-z-]*\s*:"),
-    # A line that is only a link, bare or in markdown, possibly wrapped in emphasis.
-    re.compile(r"(?i)^[\W_]*(?:\[[^\]]*\]\()?https?://\S+?\)?[\W_]*$"),
+# Delete only complete credits. A tool name somewhere in a sentence or in a
+# person's name is insufficient evidence that the whole line can be discarded.
+TOOL = (
+    "(?:"
+    + "|".join(TOOL_NAMES + FOOTER_ONLY_NAMES)
+    + r")(?:[ -](?:code|agent|bot|cli|ai))?(?:\[bot\])?"
 )
+COAUTHOR = re.compile(r"(?i)\s*co-authored-by\s*:\s*(?P<name>[^<\r\n]+)<[^<>\s]+@[^<>\s]+>\s*")
+SESSION_URL = r"https?://(?:www\.)?(?:claude\.ai/code|chatgpt\.com/codex|cursor\.com/agents)\b\S*"
+FOOTER_SHAPES = (
+    re.compile(
+        r"(?i)[\W_]*(?:generated|created|written|authored|made|built|assisted|produced)"
+        rf"\s+(?:with|by|using|in)\s+[_*]*(?:{TOOL}|\[{TOOL}\]\(https?://\S+\))[_*.!\s]*"
+    ),
+    re.compile(rf"(?i)\s*co-authored-by\s*:\s*{TOOL}(?:\s*<[^<>\s]+@[^<>\s]+>)?\s*"),
+    re.compile(rf"(?i)\s*{TOOL}-session\s*:\s*https?://\S+\s*"),
+    re.compile(rf"(?i)\s*(?:session\s*:\s*)?[_*]*(?:\[[^\]]*\]\()?{SESSION_URL}\s*"),
+    re.compile(rf"(?i)\s*<!--\s*{TOOL}-[\w-]*attribution\s*-->\s*"),
+)
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 RULE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
 
 # GitHub caps an annotation; the sha and a short label are all that is printed.
@@ -100,22 +105,40 @@ class Finding:
 
 def mentions(line: str, pattern: re.Pattern[str] = MENTION) -> list[str]:
     """The tool names ``line`` contains, after removing the exempt file names."""
+    credit = COAUTHOR.fullmatch(line)
+    if credit and not re.fullmatch(TOOL, credit["name"].strip(), re.I):
+        return []
     return [m.group(1) for m in pattern.finditer(EXEMPT.sub(" ", line))]
 
 
 def is_footer(line: str) -> bool:
     """True when ``line`` is an attribution footer: footer-shaped and naming a tool."""
-    return bool(mentions(line, FOOTER_MENTION)) and any(
-        shape.search(line) for shape in FOOTER_SHAPES
-    )
+    return any(shape.fullmatch(line) for shape in FOOTER_SHAPES)
 
 
 def scrub(text: str) -> str:
     """``text`` with every attribution footer line removed, and nothing else changed."""
     lines = text.splitlines(keepends=True)
-    kept = [line for line in lines if not is_footer(line)]
+    kept = []
+    fence = ""
+    removed_at_end = False
+    for line in lines:
+        marker = FENCE.match(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not line[marker.end() :].strip():
+                fence = ""
+        elif marker:
+            fence = marker[1]
+        elif is_footer(line):
+            removed_at_end = True
+            continue
+        if line.strip():
+            removed_at_end = False
+        kept.append(line)
     if len(kept) == len(lines):
         return text
+    if not removed_at_end:
+        return "".join(kept)
     # A footer is usually set off by a rule; once the footer is gone, a rule (and blank
     # lines) left at the very end only separate the description from nothing.
     while kept and (not kept[-1].strip() or RULE.match(kept[-1])):
@@ -128,10 +151,10 @@ def scrub(text: str) -> str:
 def scan(text: str, where: str) -> list[Finding]:
     found = []
     for number, line in enumerate(text.splitlines(), start=1):
-        if is_footer(line):
-            found.append(Finding(where, number, mentions(line, FOOTER_MENTION)[0], True))
-        elif words := mentions(line):
-            found.append(Finding(where, number, words[0], False))
+        footer = is_footer(line)
+        words = mentions(line, FOOTER_MENTION if footer else MENTION)
+        if words:
+            found.append(Finding(where, number, words[0], footer))
     return found
 
 
@@ -157,7 +180,7 @@ def advice(findings: list[Finding]) -> str:
     if any(f.where.startswith("commit ") for f in findings):
         parts.append(
             "Reword the listed commits (git rebase -i, then reword) to drop the tool "
-            "name or trailer, and force-push the branch."
+            "name or trailer. Use --force-with-lease only on your own feature branch."
         )
     return " ".join(parts)
 
@@ -180,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "scrub":
-        sys.stdout.write(scrub(sys.stdin.read()))
+        sys.stdout.buffer.write(scrub(sys.stdin.buffer.read().decode("utf-8")).encode("utf-8"))
         return 0
 
     pr = load_json(args.pr)
