@@ -23,9 +23,14 @@ ROBOT_FOOTER = "\N{ROBOT FACE} Generated " + "with [" + TOOL + " Code](https://e
 TRAILER = "Co-" + "Authored-By: " + TOOL + " <noreply@example.com>"
 HUMAN_TRAILER = "Co-" + "Authored-By: Jane Doe <jane@example.com>"
 SESSION = TOOL + "-Session: https://example.com/session_1"
+EDITOR = "Cur" + "sor"
+EDITOR_FOOTER = "Generated " + "with " + EDITOR
+EDITOR_TRAILER = "Co-" + "Authored-By: " + EDITOR + " <agent@example.com>"
 
 
-@pytest.mark.parametrize("line", [FOOTER, ROBOT_FOOTER, TRAILER, SESSION])
+@pytest.mark.parametrize(
+    "line", [FOOTER, ROBOT_FOOTER, TRAILER, SESSION, EDITOR_FOOTER, EDITOR_TRAILER]
+)
 def test_a_footer_line_is_a_footer(line):
     assert gate.is_footer(line)
 
@@ -102,6 +107,15 @@ def test_a_trailer_in_a_commit_is_reported_as_a_footer():
     message = "fix: the link\n\nBody.\n\n" + TRAILER + "\n"
     (finding,) = gate.check({"title": "", "body": ""}, [{"sha": "c" * 40, "message": message}])
     assert finding.footer and finding.line == 5
+
+
+def test_an_editor_tool_counts_on_a_footer_line_but_not_as_an_everyday_word():
+    commits = [{"sha": "e" * 40, "message": "fix: keep the cursor visible\n\n" + EDITOR_TRAILER}]
+    (finding,) = gate.check({"title": "fix: hide the cursor", "body": EDITOR_FOOTER}, [])
+    assert finding.where == "description" and finding.footer
+    (finding,) = gate.check({"title": "", "body": ""}, commits)
+    assert finding.line == 3 and finding.footer
+    assert gate.scrub("Fix the cursor.\n\n" + EDITOR_FOOTER + "\n") == "Fix the cursor."
 
 
 def test_skip_body_leaves_the_description_out_but_not_the_title():

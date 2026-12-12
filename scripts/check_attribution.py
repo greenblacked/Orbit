@@ -53,6 +53,13 @@ TOOL_NAMES = (
     r"gpt-?[0-9]+(?:\.[0-9]+)?o?",
 )
 MENTION = re.compile(r"(?i)(?<![a-z0-9])(" + "|".join(TOOL_NAMES) + r")(?![a-z0-9])")
+# Tools whose name is also an everyday word in this codebase ("the cursor", "a cursor
+# style"). They count only on a footer-shaped line, so a commit about the mouse pointer
+# passes while a generated-by line or a co-author trailer naming the tool does not.
+FOOTER_ONLY_NAMES = ("cursor",)
+FOOTER_MENTION = re.compile(
+    r"(?i)(?<![a-z0-9])(" + "|".join(TOOL_NAMES + FOOTER_ONLY_NAMES) + r")(?![a-z0-9])"
+)
 
 # Words that contain a tool's name but name a file of this repository, not the tool.
 # The agent instructions file is imported by name, so a commit that edits it says so.
@@ -91,14 +98,16 @@ class Finding:
         return f"{self.where}, line {self.line}: {kind} ('{self.word.lower()}')"
 
 
-def mentions(line: str) -> list[str]:
+def mentions(line: str, pattern: re.Pattern[str] = MENTION) -> list[str]:
     """The tool names ``line`` contains, after removing the exempt file names."""
-    return [m.group(1) for m in MENTION.finditer(EXEMPT.sub(" ", line))]
+    return [m.group(1) for m in pattern.finditer(EXEMPT.sub(" ", line))]
 
 
 def is_footer(line: str) -> bool:
     """True when ``line`` is an attribution footer: footer-shaped and naming a tool."""
-    return bool(mentions(line)) and any(shape.search(line) for shape in FOOTER_SHAPES)
+    return bool(mentions(line, FOOTER_MENTION)) and any(
+        shape.search(line) for shape in FOOTER_SHAPES
+    )
 
 
 def scrub(text: str) -> str:
@@ -119,9 +128,10 @@ def scrub(text: str) -> str:
 def scan(text: str, where: str) -> list[Finding]:
     found = []
     for number, line in enumerate(text.splitlines(), start=1):
-        words = mentions(line)
-        if words:
-            found.append(Finding(where, number, words[0], is_footer(line)))
+        if is_footer(line):
+            found.append(Finding(where, number, mentions(line, FOOTER_MENTION)[0], True))
+        elif words := mentions(line):
+            found.append(Finding(where, number, words[0], False))
     return found
 
 
