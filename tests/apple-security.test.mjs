@@ -313,6 +313,20 @@ describe('buildPayload', () => {
     assert.deepEqual(neededPages(apple, releases, rows, 0), []);
   });
 
+  it('includes a 41st Apple note and caps the total at 64 pages', () => {
+    const date = '2026-09-28';
+    const history = Array.from({ length: 65 }, (_, index) =>
+      row(String(index), 'iOS', `26.7.${index + 1}`, 'release', `${date}T17:00:00Z`));
+    const indexRows = history.map(({ version }, index) => ({
+      products: [{ family: 'iOS', version }],
+      date,
+      note: `https://support.apple.com/en-us/${100000 + index}`,
+      noCveEntries: false,
+    }));
+    assert.deepEqual(neededPages(apple, history, indexRows),
+      indexRows.slice(0, 64).map(({ note }) => note));
+  });
+
   it('builds a payload that passes the contract', () => {
     const { payload, failures } = build();
     assert.deepEqual(failures, []);

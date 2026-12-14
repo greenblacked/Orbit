@@ -3,7 +3,7 @@
     "id": "apple-developer-releases-rss",
     "vendor": "Apple",
     "kind": "release",
-    "url": "https://developer.apple.com/news/releases/rss/releases.rss"
+    "url": "https://developer.apple.com/news/releases/rss/"
   },
   {
     "id": "apple-security-releases-index",

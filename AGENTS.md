@@ -63,5 +63,5 @@ The push to `main` uploads a Preview. Share <https://stage.orbit.szolotov.com> (
 
 - One logical change per commit, subject in the imperative under about 70 characters, with the reason in the body when it is not obvious.
 - One change per pull request.
-- No tool attribution anywhere published: no generated-by footers, no co-author trailers for tools, no session links, no tool names in branch names, commit messages or pull request descriptions.
-- Merge only when `ci` and `security` are green and every review thread is answered.
+- No tool attribution anywhere published: no generated-by footers, no co-author trailers for tools, no session links, no tool names in branch names, commit messages or pull request descriptions. The required `attribution` check strips footers from a description and fails on whatever else remains.
+- Merge only when `ci`, `security` and `attribution` are green and every review thread is answered.

@@ -18,7 +18,10 @@ In ops-toolbox, a new stable RouterOS candidate is tested under CHR and emits a 
 evidence file with the bump PR. Once reviewed and merged to its dev branch, Orbit reads
 that version-specific file from an immutable commit, verifies the matching upstream
 workflow run and successful CHR step through the public GitHub API, and records WARN
-with physical hardware explicitly UNTESTED. Existing manually reviewed results are
+with physical hardware explicitly UNTESTED. If opening the automated bump PR failed,
+Orbit can import the manually merged evidence when the CHR test, evidence generation and
+branch push all succeeded and PR publication was the only failed step in that job.
+Existing manually reviewed results are
 never overwritten. Missing, invalid or unavailable evidence does not imply firmware
 compatibility. This path does not require a cross-repository secret.
 
@@ -36,5 +39,11 @@ still apply after the PR opens.
 A failed refresh opens a deduplicated issue; investigate, close it and retry manually.
 The workflow becomes scheduled only after it reaches the default branch.
 
-A later, separately approved GitHub App integration can remove the manual workflow
-approval where policy permits. No automatic merges or physical router upgrades.
+A pull request opened with the built-in token waits for the owner to approve its
+PR-event workflows. To remove that wait, give the bot its own GitHub App: create an App
+with repository permissions **Contents: read** and **Pull requests: write** and no others,
+install it on this repository only, then set the repository variable
+`ORBIT_BOT_CLIENT_ID` to its Client ID and the secret `ORBIT_BOT_PRIVATE_KEY` to a private
+key. The propose job then opens the PR with a short-lived App token, so its checks start
+at once and the Actions setting above is no longer needed. Without the variable, the bot
+uses the built-in token as before. No automatic merges or physical router upgrades.
