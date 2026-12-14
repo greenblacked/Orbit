@@ -1,0 +1,158 @@
+# Keeps tooling attribution out of pull requests and the history: a generated-by
+# footer, a co-author trailer for a tool, a session link, or a tool's name in a title,
+# a description or a commit message. scripts/check_attribution.py is the whole rule.
+#
+# Two jobs. `scrub` removes footer lines from the description, because some tools
+# append one when they open a pull request and may append it again on an edit.
+# `attribution` then reads the description as it is now, the title and every commit,
+# and fails while anything remains. Require this check in the branch rulesets
+# to block merges (SETUP.md, GitHub, step 6).
+#
+# Commit messages are never rewritten here: rewriting a branch is the author's call,
+# so a commit is reported with the way to reword it.
+#
+# The trigger is `pull_request`, not `pull_request_target`: the second runs with a
+# write token in the context of the base branch for pull requests from forks, and
+# GitHub blocks it on public repositories without an event policy. Under
+# `pull_request` a pull request from a fork gets a read-only token, so `scrub` is
+# skipped for it and the check alone reports. A write made with GITHUB_TOKEN starts
+# no new run, so the scrub cannot loop.
+name: Attribution
+
+on:
+  pull_request:
+    # `edited` re-runs the check whenever the title or the description changes,
+    # which is when a footer can come back.
+    types: [opened, edited, synchronize, reopened]
+  merge_group:
+    types: [checks_requested]
+
+permissions: {}
+
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.event_name == 'pull_request'
+    && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scrub:
+    name: remove attribution footers from the description
+    # Only a pull request from this repository gets a token that can edit it. A
+    # Dependabot description quotes upstream release notes and is left as written.
+    if: >-
+      github.event_name == 'pull_request'
+      && (github.base_ref == 'dev' || github.base_ref == 'main')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # Never run the proposed scrubber with the job's write permission.
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/check_attribution.py
+          sparse-checkout-cone-mode: false
+      - name: Rewrite the description without footer lines
+        # The first PR installing the check has no trusted scrubber yet.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -Eeuo pipefail
+          if [[ ! -f scripts/check_attribution.py ]]; then
+            echo "::notice::No scrubber on the base branch yet. Running the read-only check."
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          endpoint="repos/${REPO}/pulls/${PR_NUMBER}"
+          gh api "$endpoint" | jq -j '.body // ""' >"$work/body.md"
+          python3 -I scripts/check_attribution.py scrub <"$work/body.md" >"$work/clean.md"
+          if cmp -s "$work/body.md" "$work/clean.md"; then
+            echo "the description has no attribution footer"
+            exit 0
+          fi
+          jq -n --rawfile body "$work/clean.md" '{body: $body}' >"$work/payload.json"
+          # Recheck immediately before writing. A concurrent edit has its own run.
+          gh api "$endpoint" | jq -j '.body // ""' >"$work/latest.md"
+          if ! cmp -s "$work/body.md" "$work/latest.md"; then
+            echo "::notice::Description changed during cleanup. Leaving the newer edit intact."
+            exit 0
+          fi
+          gh api --method PATCH "$endpoint" --input "$work/payload.json" --silent
+          echo "::notice title=Attribution::removed an attribution footer from the description"
+
+  attribution:
+    # The required status check. It runs after `scrub`, whatever became of it, and
+    # judges the description as it is then.
+    name: attribution
+    needs: scrub
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/check_attribution.py
+          sparse-checkout-cone-mode: false
+      - name: Check the title, the description and every commit message
+        # Commits come from the compare API, which pages past the pull request
+        # endpoint's cap of 250 commits, so a promotion from dev is read whole.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SCRUB_RESULT: ${{ needs.scrub.result }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: >-
+            ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: >-
+            ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+        run: |
+          set -Eeuo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          if [ "$EVENT" = pull_request ]; then
+            gh api "repos/${REPO}/pulls/${PR_NUMBER}" \
+              --jq '{title: (.title // ""), body: (.body // "")}' >"$work/pr.json"
+          else
+            # A merge group has no description; its commits are what it adds.
+            echo '{"title": "", "body": ""}' >"$work/pr.json"
+          fi
+          page=1
+          echo '[]' >"$work/commits.json"
+          while :; do
+            gh api "repos/${REPO}/compare/${BASE_SHA}...${HEAD_SHA}?per_page=100&page=${page}" \
+              --jq '[.commits[] | {sha, message: .commit.message}]' >"$work/page.json"
+            jq -s 'add' "$work/commits.json" "$work/page.json" >"$work/all.json"
+            mv "$work/all.json" "$work/commits.json"
+            [ "$(jq length "$work/page.json")" -ge 100 ] || break
+            page=$((page + 1))
+            if [ "$page" -gt 50 ]; then
+              echo "::error title=Attribution::more than 5000 commits; refusing to judge part of them"
+              exit 1
+            fi
+          done
+          skip=()
+          if [ "$PR_AUTHOR" = 'dependabot[bot]' ]; then
+            skip=(--skip-body)
+          fi
+          python3 scripts/check_attribution.py check \
+            --pr "$work/pr.json" --commits "$work/commits.json" "${skip[@]}"
+          if [[ "$SCRUB_RESULT" != success && "$SCRUB_RESULT" != skipped ]]; then
+            echo "::error::Description cleanup did not complete. Inspect the scrub job and rerun."
+            exit 1
+          fi
