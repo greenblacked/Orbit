@@ -153,6 +153,22 @@ def test_an_editor_tool_counts_on_a_footer_line_but_not_as_an_everyday_word():
     assert gate.scrub("Fix the cursor.\n\n" + EDITOR_FOOTER + "\n") == "Fix the cursor."
 
 
+def test_a_session_link_inside_a_sentence_is_reported_but_not_scrubbed():
+    for host in (
+        "cur" + "sor.com/agents",
+        "chat" + "gpt.com/co" + "dex",
+        TOOL.lower() + ".ai/code",
+    ):
+        body = "Implementation session: https://" + host + "/123 for the run.\n"
+        (finding,) = gate.check({"title": "", "body": body}, [])
+        assert finding.footer and finding.line == 1
+        assert gate.scrub(body) == body
+    message = "fix: the link\n\nSee https://cur" + "sor.com/agents/9 for the run."
+    (finding,) = gate.check({"title": "", "body": ""}, [{"sha": "f" * 40, "message": message}])
+    assert finding.line == 3 and finding.footer
+    assert gate.check({"title": "", "body": "Move the cursor to the agents panel."}, []) == []
+
+
 def test_skip_body_leaves_the_description_out_but_not_the_title():
     pr = {"title": "Bump x", "body": "Thanks to @" + TOOL.lower() + "-bot"}
     assert gate.check(pr, [], skip_body=True) == []
