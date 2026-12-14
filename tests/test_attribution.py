@@ -153,6 +153,22 @@ def test_an_editor_tool_counts_on_a_footer_line_but_not_as_an_everyday_word():
     assert gate.scrub("Fix the cursor.\n\n" + EDITOR_FOOTER + "\n") == "Fix the cursor."
 
 
+def test_a_session_link_inside_a_sentence_is_reported_but_not_scrubbed():
+    for host in (
+        "cur" + "sor.com/agents",
+        "chat" + "gpt.com/co" + "dex",
+        TOOL.lower() + ".ai/code",
+    ):
+        body = "Implementation session: https://" + host + "/123 for the run.\n"
+        (finding,) = gate.check({"title": "", "body": body}, [])
+        assert finding.footer and finding.line == 1
+        assert gate.scrub(body) == body
+    message = "fix: the link\n\nSee https://cur" + "sor.com/agents/9 for the run."
+    (finding,) = gate.check({"title": "", "body": ""}, [{"sha": "f" * 40, "message": message}])
+    assert finding.line == 3 and finding.footer
+    assert gate.check({"title": "", "body": "Move the cursor to the agents panel."}, []) == []
+
+
 def test_skip_body_leaves_the_description_out_but_not_the_title():
     pr = {"title": "Bump x", "body": "Thanks to @" + TOOL.lower() + "-bot"}
     assert gate.check(pr, [], skip_body=True) == []
@@ -228,11 +244,13 @@ def test_only_the_scrub_can_write_and_only_on_a_pull_request_from_this_repositor
     assert "SCRUB_RESULT: ${{ needs.scrub.result }}" in check
 
 
-@pytest.mark.parametrize("mode", ["clean", "dirty", "edited", "bootstrap"])
+@pytest.mark.parametrize("mode", ["clean", "dirty", "edited", "bootstrap", "promotion"])
 def test_scrub_job_only_patches_the_current_body(tmp_path, mode):
     """Exercise the actual workflow shell with a local stand-in for the pulls API."""
     body = "Fix.\r\n\r\n" + HUMAN_TRAILER
-    if mode != "bootstrap":
+    source = tmp_path / "dev-tip.py"
+    source.write_bytes((REPO / "scripts/check_attribution.py").read_bytes())
+    if mode not in ("bootstrap", "promotion"):
         (tmp_path / "scripts").mkdir()
         (tmp_path / "scripts/check_attribution.py").write_bytes(
             (REPO / "scripts/check_attribution.py").read_bytes()
@@ -246,6 +264,8 @@ def test_scrub_job_only_patches_the_current_body(tmp_path, mode):
       case "$*" in
         "api repos/o/r/pulls/7") cat first; cp latest first ;;
         "api --method PATCH repos/o/r/pulls/7 --input "*" --silent") cp "$6" patch ;;
+        "api -H Accept: application/vnd.github.raw repos/o/r/contents/scripts/"*"?ref=abc123")
+          cat dev-tip.py ;;
         *) exit 9 ;;
       esac
     }
@@ -254,14 +274,21 @@ def test_scrub_job_only_patches_the_current_body(tmp_path, mode):
     result = subprocess.run(  # noqa: S603 - fixed workflow shell and stub
         ["bash", "-c", stub + shell],  # noqa: S607 - use bash from PATH
         cwd=tmp_path,
-        env={"PATH": os.environ["PATH"], "REPO": "o/r", "PR_NUMBER": "7"},
+        env={
+            "PATH": os.environ["PATH"],
+            "REPO": "o/r",
+            "PR_NUMBER": "7",
+            "BASE_REF": "main" if mode == "promotion" else "dev",
+            "HEAD_REF": "dev" if mode == "promotion" else "fix/link",
+            "HEAD_SHA": "abc123",
+        },
         capture_output=True,
         text=True,
         check=False,
     )
     assert result.returncode == 0, result.stderr
     patch = tmp_path / "patch"
-    if mode == "dirty":
+    if mode in ("dirty", "promotion"):
         assert json.loads(patch.read_text()) == {"body": body}
     else:
         assert not patch.exists()

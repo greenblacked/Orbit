@@ -74,6 +74,9 @@ TOOL = (
 )
 COAUTHOR = re.compile(r"(?i)\s*co-authored-by\s*:\s*(?P<name>[^<\r\n]+)<[^<>\s]+@[^<>\s]+>\s*")
 SESSION_URL = r"https?://(?:www\.)?(?:claude\.ai/code|chatgpt\.com/codex|cursor\.com/agents)\b\S*"
+# A link to a coding tool's session is attribution wherever it stands on a line, so
+# it is reported even inside a sentence. The scrub still removes only whole lines.
+SESSION_LINK = re.compile(rf"(?i)(?<![\w/]){SESSION_URL}")
 FOOTER_SHAPES = (
     re.compile(
         r"(?i)[\W_]*(?:generated|created|written|authored|made|built|assisted|produced)"
@@ -151,6 +154,9 @@ def scrub(text: str) -> str:
 def scan(text: str, where: str) -> list[Finding]:
     found = []
     for number, line in enumerate(text.splitlines(), start=1):
+        if SESSION_LINK.search(line):
+            found.append(Finding(where, number, "session link", True))
+            continue
         footer = is_footer(line)
         words = mentions(line, FOOTER_MENTION if footer else MENTION)
         if words:

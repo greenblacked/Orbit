@@ -60,14 +60,29 @@ jobs:
           sparse-checkout: scripts/check_attribution.py
           sparse-checkout-cone-mode: false
       - name: Rewrite the description without footer lines
-        # The first PR installing the check has no trusted scrubber yet.
+        # The first PR installing the check has no trusted scrubber yet, except the
+        # promotion from dev that brings it to main.
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -Eeuo pipefail
-          if [[ ! -f scripts/check_attribution.py ]]; then
+          script=scripts/check_attribution.py
+          if [[ ! -f "$script" && "$BASE_REF" == main && "$HEAD_REF" == dev ]]; then
+            # The promotion that first brings the scrubber to main. dev only takes
+            # merged pull requests, so its tip is reviewed code, not a proposal;
+            # read its scrubber as data from the API, never by checking out the head.
+            mkdir -p scripts
+            if ! gh api -H 'Accept: application/vnd.github.raw' \
+              "repos/${REPO}/contents/${script}?ref=${HEAD_SHA}" >"$script"; then
+              rm -f "$script"
+            fi
+          fi
+          if [[ ! -s "$script" ]]; then
             echo "::notice::No scrubber on the base branch yet. Running the read-only check."
             exit 0
           fi
@@ -75,7 +90,7 @@ jobs:
           trap 'rm -rf "$work"' EXIT
           endpoint="repos/${REPO}/pulls/${PR_NUMBER}"
           gh api "$endpoint" | jq -j '.body // ""' >"$work/body.md"
-          python3 -I scripts/check_attribution.py scrub <"$work/body.md" >"$work/clean.md"
+          python3 -I "$script" scrub <"$work/body.md" >"$work/clean.md"
           if cmp -s "$work/body.md" "$work/clean.md"; then
             echo "the description has no attribution footer"
             exit 0
