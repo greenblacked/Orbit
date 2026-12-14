@@ -179,6 +179,15 @@ test('known disabled capability stops before pushing', (t) => {
   assert.throws(() => readFileSync(env.log), { code: 'ENOENT' });
 });
 
+test('a configured GitHub App skips the Actions capability check', (t) => {
+  const env = setup(t);
+  const run = env.run({ MOCK_CAPABILITY: 'false', BOT_CLIENT_ID: 'Iv1.example' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /GitHub App opens the pull request/);
+  assert.doesNotMatch(run.stdout, /Enable GitHub Actions/);
+  assert.match(env.tip(), /^[0-9a-f]{40}$/);
+});
+
 for (const [setting, message] of [
   ['MOCK_OPEN', /existing snapshot proposal/],
   ['MOCK_SEEN', /already has a review decision/],

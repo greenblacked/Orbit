@@ -91,6 +91,7 @@ jobs:
           BASE_SHA: ${{ needs.refresh.outputs.base_sha }}
           CANDIDATE: ${{ needs.refresh.outputs.candidate }}
           RESULT_VERSION: ${{ needs.refresh.outputs.result_version }}
+          BOT_CLIENT_ID: ${{ vars.ORBIT_BOT_CLIENT_ID }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -110,11 +111,19 @@ jobs:
             echo "This exact candidate already has a review decision."
             exit 0
           fi
-          # The workflow token may lack permission to read repository Actions settings.
-          capability=$(gh api "repos/$GITHUB_REPOSITORY/actions/permissions/workflow" \
-            --jq '.can_approve_pull_request_reviews | if type == "boolean" then tostring else "unknown" end' \
-            2>/dev/null) || capability=unknown
-          if [[ "$capability" == false ]]; then
+          # With the bot's GitHub App configured, propose opens the PR with the App's token, so
+          # the Actions setting no longer matters. The workflow token may lack permission to
+          # read repository Actions settings.
+          if [[ -n "${BOT_CLIENT_ID:-}" ]]; then
+            capability=app
+          else
+            capability=$(gh api "repos/$GITHUB_REPOSITORY/actions/permissions/workflow" \
+              --jq '.can_approve_pull_request_reviews | if type == "boolean" then tostring else "unknown" end' \
+              2>/dev/null) || capability=unknown
+          fi
+          if [[ "$capability" == app ]]; then
+            echo "The bot's GitHub App opens the pull request."
+          elif [[ "$capability" == false ]]; then
             echo "::error::Enable GitHub Actions to create and approve pull requests before running the bot."
             exit 1
           elif [[ "$capability" != true ]]; then
@@ -245,9 +254,21 @@ jobs:
       contents: read
       pull-requests: write
     steps:
+      # A pull request opened with the workflow token waits for an owner to approve its PR-event
+      # checks. One opened by the bot's GitHub App starts them at once. Without the App
+      # configured, the workflow token opens it as before.
+      - name: Mint the bot's GitHub App token
+        id: app-token
+        if: vars.ORBIT_BOT_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        with:
+          client-id: ${{ vars.ORBIT_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.ORBIT_BOT_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: write
       - name: Open the validated snapshot pull request
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ needs.prepare.outputs.branch }}
           HEAD_SHA: ${{ needs.prepare.outputs.sha }}
