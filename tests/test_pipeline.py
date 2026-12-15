@@ -299,7 +299,7 @@ def test_cut_release_requires_green_ci_and_security_on_the_tagged_sha():
     assert "      checks: read\n" in block
     gate = block.index("Require green ci and security")
     assert gate < block.index("Create the annotated tag object")
-    step = block[gate : block.index("Create the annotated tag object")]
+    step = block[gate : block.index("      - name: ", gate + 1)]
     assert "commits/$GITHUB_SHA/check-runs" in step
     assert "for required in ci security" in step
     assert '"$conclusion" != "success"' in step
