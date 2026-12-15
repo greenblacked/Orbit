@@ -1,0 +1,24 @@
+{
+  "vendor": "apple",
+  "family": "macOS",
+  "build": "26C62",
+  "version": "27.3",
+  "stage": "release",
+  "status": "untested",
+  "checks": [
+    { "name": "MacBook Air (M1): update installs and restarts to the login window", "status": "untested" },
+    { "name": "MacBook Air (M1): Touch ID, password login and FileVault unlock", "status": "untested" },
+    { "name": "MacBook Air (M1): Wi-Fi, Bluetooth and an external display", "status": "untested" },
+    { "name": "MacBook Air (M1): a fresh backup completes", "status": "untested" },
+    { "name": "MacBook Air (M1): terminal, Homebrew, containers and VPN start", "status": "untested" },
+    { "name": "MacBook Air (M1): battery, heat and sleep over the first 24 hours", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): update installs and restarts to the login window", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): Touch ID, password login and FileVault unlock", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): Wi-Fi, Bluetooth and an external display", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): a fresh backup completes", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): terminal, Homebrew, containers and VPN start", "status": "untested" },
+    { "name": "MacBook Pro (M4 Pro): battery, heat and sleep over the first 24 hours", "status": "untested" }
+  ],
+  "testedAt": "2026-12-15T12:40:00Z",
+  "runner": "manual checklist on each Mac, not run yet"
+}
