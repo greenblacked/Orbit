@@ -1,0 +1,21 @@
+{
+  "vendor": "apple",
+  "family": "iOS",
+  "build": "24C69",
+  "version": "27.3",
+  "stage": "release",
+  "status": "untested",
+  "checks": [
+    { "name": "Update installs and the iPhone restarts to the Lock Screen", "status": "untested" },
+    { "name": "Face ID and passcode unlock", "status": "untested" },
+    { "name": "Cellular calls, SMS and mobile data", "status": "untested" },
+    { "name": "Wi-Fi, Bluetooth accessories and AirDrop", "status": "untested" },
+    { "name": "iCloud sync and a fresh backup", "status": "untested" },
+    { "name": "Apple Pay and Wallet", "status": "untested" },
+    { "name": "Banking, authenticator and messaging apps open and stay signed in", "status": "untested" },
+    { "name": "Battery and heat over the first 24 hours", "status": "untested" }
+  ],
+  "testedAt": "2026-12-15T12:40:00Z",
+  "runner": "manual checklist on the device, not run yet",
+  "device": "iPhone 16e"
+}
