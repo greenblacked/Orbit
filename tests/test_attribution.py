@@ -425,21 +425,56 @@ def test_release_checks_attribution_and_publishes_the_notes_it_checked():
 
 
 @needs_git
-def test_the_release_range_starts_at_the_previous_release_tag(tmp_path):
+def test_the_release_range_skips_a_tag_that_was_never_released(tmp_path):
     git(tmp_path, "init", "-q")
     git(tmp_path, "commit", "-q", "--allow-empty", "-m", "feat: one")
     git(tmp_path, "tag", "v0.1.0")
     git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: two")
-    git(tmp_path, "tag", "v0.1.1")
+    git(tmp_path, "tag", "v0.1.1")  # pushed by hand and refused: no release
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: three")
+    git(tmp_path, "tag", "v0.1.2")
     previous = git(
         tmp_path,
         "describe",
         "--tags",
         "--abbrev=0",
         "--match",
-        "v[0-9]*.[0-9]*.[0-9]*",
+        "v0.1.0",
         "--exclude",
-        "v0.1.1",
+        "v0.1.2",
         "HEAD",
     ).strip()
     assert previous == "v0.1.0"
+
+
+@needs_git
+def test_a_separator_byte_in_a_commit_message_refuses_the_release(tmp_path):
+    git(tmp_path, "init", "-q")
+    message = "fix: ok\n\n\x1e" + FOOTER + "\n"
+    (tmp_path / "message").write_text(message)
+    git(tmp_path, "commit", "-q", "--allow-empty", "-F", str(tmp_path / "message"))
+    (tmp_path / "commits.log").write_text(git(tmp_path, "log", LOG_FORMAT))
+    (tmp_path / "notes.md").write_text("")
+    with pytest.raises(ValueError):
+        gate.parse_log((tmp_path / "commits.log").read_text())
+    result = run(
+        "release", "--notes", str(tmp_path / "notes.md"), "--log", str(tmp_path / "commits.log")
+    )
+    assert result.returncode == 1
+    assert "cannot read the commit log" in result.stdout
+    assert "Generated" not in result.stdout + result.stderr
+
+
+def test_parse_log_refuses_a_record_without_a_full_sha():
+    with pytest.raises(ValueError):
+        gate.parse_log("not-a-sha\x1ffix: a\n\x1e")
+    with pytest.raises(ValueError):
+        gate.parse_log("d" * 40 + "\x1e")
+
+
+def test_both_release_workflows_start_the_range_at_a_published_release():
+    for text in (CUT_RELEASE, RELEASE):
+        assert "repos/$GH_REPO/releases?per_page=100" in text
+        assert "select(.draft | not) | .tag_name" in text
+        assert 'match+=(--match "$released")' in text
+        assert "--match 'v[0-9]*" not in text

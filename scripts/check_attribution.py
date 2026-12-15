@@ -102,6 +102,7 @@ MAX_FINDINGS = 50
 # git log --format=%H%x1f%B%x1e: a unit separator after the SHA, a record separator
 # after the message. Neither byte is something a commit message carries.
 LOG_FIELD, LOG_RECORD = "\x1f", "\x1e"
+LOG_SHA = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
 
 @dataclass(frozen=True)
@@ -187,13 +188,22 @@ def check(pr: dict, commits: list[dict], *, skip_body: bool = False) -> list[Fin
 
 
 def parse_log(text: str) -> list[dict]:
-    """``{"sha", "message"}`` records from ``git log --format=%H%x1f%B%x1e`` output."""
+    """``{"sha", "message"}`` records from ``git log --format=%H%x1f%B%x1e`` output.
+
+    Git lets a commit message hold either separator byte, and a message that does
+    would split into records whose text is no longer read as a message. So every
+    record has to start with a full SHA and a field separator, or the whole log is
+    refused: a release is never passed on a log this cannot read unambiguously.
+    """
     commits = []
     for record in text.split(LOG_RECORD):
         if not record.strip():
             continue
-        sha, _, message = record.partition(LOG_FIELD)
-        commits.append({"sha": sha.strip(), "message": message})
+        sha, separator, message = record.partition(LOG_FIELD)
+        sha = sha.strip()
+        if not separator or not LOG_SHA.fullmatch(sha):
+            raise ValueError("a commit message holds a git log separator byte")
+        commits.append({"sha": sha, "message": message})
     return commits
 
 
@@ -260,7 +270,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "release":
         notes, log = read_text(args.notes), read_text(args.log)
-        commits = parse_log(log)
+        try:
+            commits = parse_log(log)
+        except ValueError as error:
+            print(f"::error title=Tooling attribution::cannot read the commit log: {error}")
+            print(
+                "Refusing the release: a commit since the previous release has a "
+                "control byte that splits the log, so its message cannot be checked.",
+                file=sys.stderr,
+            )
+            return 1
         found = check_release(notes, commits)
         checked = f"release notes and {len(commits)} commit(s)"
     else:
