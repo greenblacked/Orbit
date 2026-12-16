@@ -4,7 +4,7 @@
   "build": "24C69",
   "version": "27.3",
   "stage": "release",
-  "status": "untested",
+  "status": "warn",
   "checks": [
     { "name": "Update installs and the iPhone restarts to the Lock Screen", "status": "untested" },
     { "name": "Face ID and passcode unlock", "status": "untested" },
@@ -13,9 +13,17 @@
     { "name": "iCloud sync and a fresh backup", "status": "untested" },
     { "name": "Apple Pay and Wallet", "status": "untested" },
     { "name": "Banking, authenticator and messaging apps open and stay signed in", "status": "untested" },
-    { "name": "Battery and heat over the first 24 hours", "status": "untested" }
+    { "name": "Battery and heat over the first 24 hours", "status": "untested" },
+    { "name": "Simulator runtime for the released version is installed on the GitHub runner", "status": "pass", "detail": "iOS 27.3, build 24C64" },
+    { "name": "Simulator of this model is created on the runtime", "status": "pass", "detail": "iPhone 15 Pro Max" },
+    { "name": "System boots and finishes startup", "status": "pass" },
+    { "name": "Running system reports the released build", "status": "warn", "detail": "The simulator runtime is build 24C64, from the runtime's listing; the released build is 24C69. Apple can ship a simulator runtime under its own build." },
+    { "name": "Settings opens", "status": "warn", "detail": "The simulator stopped by itself after startup (state Shutdown); Settings was not opened" },
+    { "name": "Screenshot of the running system is captured", "status": "untested", "detail": "No screenshot: Detected file type from extension: PNG Note: No display specified. Defaulting to display: 56E69C82-C3A3-433C-8080-AA72CFD41A40 (screenID: 1, name: LCD) An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60): The operation couldn’t be completed. Timeout w…" },
+    { "name": "No simulator crash reports during the run", "status": "warn", "detail": "10 crash report(s) on the runner: ScreenTimeSettingsAgent-2026-12-16-154754.ips, UserEventAgent-2026-12-16-154753.ips, WidgetRenderer_Default-2026-12-16-155048.ips, akd-2026-12-16-154747.ips, amsaccountsd-2026-12-16-155043.ips and 5 more" },
+    { "name": "Physical device: installing the update, Face ID or Touch ID, cellular, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "Simulator evidence only; not validated on the physical device" }
   ],
-  "testedAt": "2026-12-15T12:40:00Z",
-  "runner": "manual checklist on the device, not run yet",
+  "testedAt": "2026-12-16T15:39:15Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), iPhone 15 Pro Max simulator); manual checklist on the device, not run yet",
   "device": "iPhone 15 Pro Max"
 }

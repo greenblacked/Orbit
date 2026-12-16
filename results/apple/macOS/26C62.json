@@ -17,8 +17,11 @@
     { "name": "MacBook Pro (M4 Pro): Wi-Fi, Bluetooth and an external display", "status": "untested" },
     { "name": "MacBook Pro (M4 Pro): a fresh backup completes", "status": "untested" },
     { "name": "MacBook Pro (M4 Pro): terminal, Homebrew, containers and VPN start", "status": "untested" },
-    { "name": "MacBook Pro (M4 Pro): battery, heat and sleep over the first 24 hours", "status": "untested" }
+    { "name": "MacBook Pro (M4 Pro): battery, heat and sleep over the first 24 hours", "status": "untested" },
+    { "name": "GitHub macOS runner runs the released build", "status": "untested", "detail": "The runner image is on macOS 27.0.1 (26A434); the released build is 26C62" },
+    { "name": "MacBook Air (M1): Physical Mac: installing the update, Touch ID, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "GitHub runner evidence only; not validated on the physical Mac" },
+    { "name": "MacBook Pro (M4 Pro): Physical Mac: installing the update, Touch ID, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "GitHub runner evidence only; not validated on the physical Mac" }
   ],
-  "testedAt": "2026-12-15T12:40:00Z",
-  "runner": "manual checklist on each Mac, not run yet"
+  "testedAt": "2026-12-16T15:39:13Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), macOS runner image); manual checklist on each Mac, not run yet"
 }
