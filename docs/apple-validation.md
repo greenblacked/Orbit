@@ -75,7 +75,8 @@ from this repository only. It is not a required check.
 
 A job fails when a result is `fail`. Each job keeps an `apple-validation-<platform>` artifact
 for 14 days with `results/` (in the layout and format of [results/README.md](../results/README.md)),
-`screenshots/` and `summary.md`, and writes the same summary on the run's page.
+`screenshots/` and `summary.md`, and writes the same summary on the run's page. The job's
+log has each result on one line that starts with `result`, the same JSON as the file.
 
 ## Recording a result
 

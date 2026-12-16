@@ -95,6 +95,7 @@ EXIT_NOT_RUN = 126
 EXIT_MISSING = 127
 
 SHORT_TIMEOUT = 120  # seconds for a simctl call that should answer at once
+GETENV_TIMEOUT = 30  # seconds; the runtime's listing gives the build when this gets no answer
 DEFAULT_BOOT_TIMEOUT = 600
 DEFAULT_DOWNLOAD_TIMEOUT = 2400
 DEFAULT_SETTLE = 10.0  # seconds Settings stays open before the screenshot and the crash check
@@ -655,7 +656,10 @@ def check_simulator(
             checks.extend(not_run(SIMULATOR_CHECKS[2:], "Not run: the simulator did not boot"))
             return outcome
 
-        reported = xcode.simctl("getenv", udid, "SIMULATOR_RUNTIME_BUILD_VERSION").out.strip()
+        asked = xcode.simctl(
+            "getenv", udid, "SIMULATOR_RUNTIME_BUILD_VERSION", timeout=GETENV_TIMEOUT
+        )
+        reported = asked.out.strip()
         if BUILD_RE.fullmatch(reported):
             build, source = reported, "reported by the running system"
         else:
@@ -977,6 +981,8 @@ def main(argv: list[str] | None = None) -> int:
     def emit(doc: dict[str, object]) -> None:
         docs.append(doc)
         LOG.info("%s: %s", doc["status"], write_result(args.out, doc))
+        # The whole result on one line, so the run's log holds what the artifact holds.
+        LOG.info("result %s", json.dumps(doc, ensure_ascii=True, separators=(",", ":")))
         write_summary()
 
     try:

@@ -643,7 +643,10 @@ def test_a_version_only_other_families_got_is_skipped_with_a_note(tmp_path, monk
     assert not tools.verbs()
 
 
-def test_main_writes_the_results_and_the_summary_and_exits_1_on_a_failure(tmp_path, monkeypatch):
+def test_main_writes_the_results_and_the_summary_and_exits_1_on_a_failure(
+    tmp_path, monkeypatch, caplog
+):
+    caplog.set_level("INFO", logger="apple_validation")
     summary = tmp_path / "step-summary.md"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     for name, value in ENVIRON.items():
@@ -660,6 +663,10 @@ def test_main_writes_the_results_and_the_summary_and_exits_1_on_a_failure(tmp_pa
     text = summary.read_text("utf-8")
     assert text == (out / "summary.md").read_text("utf-8")
     assert "| macOS | 27.3 | 26C62 |" in text and "MacBook Air (M1)" in text
+    # The log carries the same result, whole and on one line.
+    logged = [r.getMessage() for r in caplog.records if r.getMessage().startswith("result ")]
+    assert [json.loads(line.removeprefix("result ")) for line in logged] == [doc]
+    assert "\n" not in logged[0]
 
     failing = FakeTools([runtime()], fail={"bootstatus": (1, "a | pipe")})
     monkeypatch.setattr(av, "run_command", failing)
