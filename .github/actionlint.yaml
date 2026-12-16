@@ -1,0 +1,8 @@
+---
+# actionlint only knows the runner labels of its own release. `xcode-27` is GitHub's hosted
+# Xcode 27 image (macOS 27, arm64), which apple-validation.yml needs and the pinned actionlint
+# does not list yet. Declaring it here is the documented way to accept one more label; nothing
+# in this repository runs on a self-hosted runner. Remove the entry once actionlint knows it.
+self-hosted-runner:
+  labels:
+    - xcode-27
