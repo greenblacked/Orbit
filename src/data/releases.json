@@ -1,9 +1,197 @@
 {
   "source": "apple-developer-releases,mikrotik-routeros,android-build-numbers,microsoft-windows-release-health,valve-steam-news",
-  "fetchedAt": "2026-12-11T07:00:00Z",
+  "fetchedAt": "2026-12-15T07:00:24Z",
   "stale": false,
   "snapshot": true,
   "releases": [
+    {
+      "id": "https://store.steampowered.com/news/app/1675200#steamos-3.9.9-beta",
+      "vendor": "valve",
+      "family": "SteamOS",
+      "version": "3.9.9",
+      "major": 3,
+      "stage": "beta",
+      "beta": null,
+      "build": "",
+      "title": "SteamOS 3.9.9 Beta",
+      "date": "2026-12-15T05:14:42Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137131913",
+      "source": "valve-steam-news",
+      "line": "3.9"
+    },
+    {
+      "id": "https://store.steampowered.com/news/app/1675200#steamos-3.10.2-preview",
+      "vendor": "valve",
+      "family": "SteamOS",
+      "version": "3.10.2",
+      "major": 3,
+      "stage": "beta",
+      "beta": null,
+      "build": "",
+      "title": "SteamOS 3.10.2 Preview",
+      "date": "2026-12-14T22:57:57Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137131239",
+      "source": "valve-steam-news",
+      "line": "3.10"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026a",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "26.7.4",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23H226",
+      "title": "iPadOS 26.7.4 (23H226)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026b",
+      "vendor": "apple",
+      "family": "watchOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24S310",
+      "title": "watchOS 27.3 (24S310)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026c",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24N311",
+      "title": "visionOS 27.3 (24N311)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214c/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026d",
+      "vendor": "apple",
+      "family": "tvOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24K312",
+      "title": "tvOS 27.3 (24K312)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214d/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026e",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "26C62",
+      "title": "macOS 27.3 (26C62)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214e/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026f",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24C69",
+      "title": "iPadOS 27.3 (24C69)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214f/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=12142026g",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24C69",
+      "title": "iOS 27.3 (24C69)",
+      "date": "2026-12-14T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261214g/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#24h2-26100.10253",
+      "vendor": "microsoft",
+      "family": "Windows",
+      "version": "24H2",
+      "major": 24,
+      "stage": "release",
+      "beta": null,
+      "build": "26100.10253",
+      "title": "Windows 11 24H2 (2026-12 OOB)",
+      "date": "2026-12-11T00:00:00Z",
+      "url": "https://support.microsoft.com/help/5143899",
+      "source": "microsoft-windows-release-health",
+      "line": "24H2"
+    },
+    {
+      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#25h2-26200.10253",
+      "vendor": "microsoft",
+      "family": "Windows",
+      "version": "25H2",
+      "major": 25,
+      "stage": "release",
+      "beta": null,
+      "build": "26200.10253",
+      "title": "Windows 11 25H2 (2026-12 OOB)",
+      "date": "2026-12-11T00:00:00Z",
+      "url": "https://support.microsoft.com/help/5143899",
+      "source": "microsoft-windows-release-health",
+      "line": "25H2"
+    },
+    {
+      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#26h1-28000.3784",
+      "vendor": "microsoft",
+      "family": "Windows",
+      "version": "26H1",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "28000.3784",
+      "title": "Windows 11 26H1 (2026-12 OOB)",
+      "date": "2026-12-11T00:00:00Z",
+      "url": "https://support.microsoft.com/help/5143901",
+      "source": "microsoft-windows-release-health",
+      "line": "26H1"
+    },
+    {
+      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#26h2-26300.10253",
+      "vendor": "microsoft",
+      "family": "Windows",
+      "version": "26H2",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "26300.10253",
+      "title": "Windows 11 26H2 (2026-12 OOB)",
+      "date": "2026-12-11T00:00:00Z",
+      "url": "https://support.microsoft.com/help/5143899",
+      "source": "microsoft-windows-release-health",
+      "line": "26H2"
+    },
     {
       "id": "https://store.steampowered.com/news/app/1675200#steamos-3.9.8",
       "vendor": "valve",
@@ -33,66 +221,6 @@
       "url": "https://support.microsoft.com/help/5143583",
       "source": "microsoft-windows-release-health",
       "line": "22H2"
-    },
-    {
-      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#24h2-26100.10251",
-      "vendor": "microsoft",
-      "family": "Windows",
-      "version": "24H2",
-      "major": 24,
-      "stage": "release",
-      "beta": null,
-      "build": "26100.10251",
-      "title": "Windows 11 24H2 (2026-12 OOB)",
-      "date": "2026-12-10T00:00:00Z",
-      "url": "https://support.microsoft.com/help/5143579",
-      "source": "microsoft-windows-release-health",
-      "line": "24H2"
-    },
-    {
-      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#25h2-26200.10251",
-      "vendor": "microsoft",
-      "family": "Windows",
-      "version": "25H2",
-      "major": 25,
-      "stage": "release",
-      "beta": null,
-      "build": "26200.10251",
-      "title": "Windows 11 25H2 (2026-12 OOB)",
-      "date": "2026-12-10T00:00:00Z",
-      "url": "https://support.microsoft.com/help/5143579",
-      "source": "microsoft-windows-release-health",
-      "line": "25H2"
-    },
-    {
-      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#26h1-28000.3782",
-      "vendor": "microsoft",
-      "family": "Windows",
-      "version": "26H1",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "28000.3782",
-      "title": "Windows 11 26H1 (2026-12 OOB)",
-      "date": "2026-12-10T00:00:00Z",
-      "url": "https://support.microsoft.com/help/5143578",
-      "source": "microsoft-windows-release-health",
-      "line": "26H1"
-    },
-    {
-      "id": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information#26h2-26300.10251",
-      "vendor": "microsoft",
-      "family": "Windows",
-      "version": "26H2",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "26300.10251",
-      "title": "Windows 11 26H2 (2026-12 OOB)",
-      "date": "2026-12-10T00:00:00Z",
-      "url": "https://support.microsoft.com/help/5143579",
-      "source": "microsoft-windows-release-health",
-      "line": "26H2"
     },
     {
       "id": "https://store.steampowered.com/news/app/1675200#steamos-3.9.8-beta",
@@ -125,7 +253,7 @@
       "line": "testing"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207a/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026a",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.7.4",
@@ -139,7 +267,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207b/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026b",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.3",
@@ -153,7 +281,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207c/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026c",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.3",
@@ -167,7 +295,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207d/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.3",
@@ -181,7 +309,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207e/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026e",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.3",
@@ -195,7 +323,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207f/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026f",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.3",
@@ -209,7 +337,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261207g/",
+      "id": "https://developer.apple.com/news/releases/?id=12072026g",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.3",
@@ -268,7 +396,7 @@
       "source": "android-build-numbers"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130a/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026a",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.3",
@@ -282,7 +410,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130b/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026b",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.3",
@@ -296,7 +424,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130c/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026c",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.3",
@@ -310,7 +438,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130d/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026d",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.3",
@@ -324,7 +452,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130e/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026e",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.3",
@@ -338,7 +466,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261130f/",
+      "id": "https://developer.apple.com/news/releases/?id=11302026f",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.3",
@@ -458,6 +586,34 @@
       "line": "3.10"
     },
     {
+      "id": "https://developer.apple.com/news/releases/?id=11162026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "beta",
+      "beta": 2,
+      "build": "24C5049d",
+      "title": "iOS 27.3 beta 2 (24C5049d)",
+      "date": "2026-11-16T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261116a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=11162026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "27.3",
+      "major": 27,
+      "stage": "beta",
+      "beta": 2,
+      "build": "24C5049d",
+      "title": "iPadOS 27.3 beta 2 (24C5049d)",
+      "date": "2026-11-16T18:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20261116b/",
+      "source": "apple-developer-releases"
+    },
+    {
       "id": "https://developer.apple.com/news/releases/?id=11162026c",
       "vendor": "apple",
       "family": "macOS",
@@ -511,34 +667,6 @@
       "title": "watchOS 27.3 beta 2 (24S5296d)",
       "date": "2026-11-16T18:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20261116f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261116a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "24C5049d",
-      "title": "iOS 27.3 beta 2 (24C5049d)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20261116b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.3",
-      "major": 27,
-      "stage": "beta",
-      "beta": 2,
-      "build": "24C5049d",
-      "title": "iPadOS 27.3 beta 2 (24C5049d)",
-      "date": "2026-11-16T18:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20261116b/",
       "source": "apple-developer-releases"
     },
     {
@@ -1261,7 +1389,7 @@
       "line": "3.9"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261013a/",
+      "id": "https://developer.apple.com/news/releases/?id=10132026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.2",
@@ -1275,7 +1403,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261013b/",
+      "id": "https://developer.apple.com/news/releases/?id=10132026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.2",
@@ -1289,7 +1417,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261013c/",
+      "id": "https://developer.apple.com/news/releases/?id=10132026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.2",
@@ -1303,7 +1431,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261013d/",
+      "id": "https://developer.apple.com/news/releases/?id=10132026d",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.2",
@@ -1317,7 +1445,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20261013e/",
+      "id": "https://developer.apple.com/news/releases/?id=10132026e",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.2",
@@ -1740,7 +1868,7 @@
       "line": "26H1"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921a/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.2",
@@ -1754,7 +1882,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921b/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.2",
@@ -1768,7 +1896,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921c/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.2",
@@ -1782,7 +1910,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921d/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.2",
@@ -1796,7 +1924,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921e/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.2",
@@ -1810,7 +1938,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260921f/",
+      "id": "https://developer.apple.com/news/releases/?id=09212026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.2",
@@ -1824,7 +1952,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916a/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.2",
@@ -1838,7 +1966,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916b/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.2",
@@ -1852,7 +1980,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916c/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.2",
@@ -1866,7 +1994,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916d/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.2",
@@ -1880,7 +2008,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916e/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.2",
@@ -1894,7 +2022,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260916f/",
+      "id": "https://developer.apple.com/news/releases/?id=09162026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.2",
@@ -1938,6 +2066,48 @@
       "line": "3.8"
     },
     {
+      "id": "https://developer.apple.com/news/releases/?id=09142026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24A437",
+      "title": "iOS 27.0 (24A437)",
+      "date": "2026-09-14T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260914a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09142026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24A437",
+      "title": "iPadOS 27.0 (24A437)",
+      "date": "2026-09-14T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260914b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09142026c",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "26A428",
+      "title": "macOS 27.0 (26A428)",
+      "date": "2026-09-14T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260914c/",
+      "source": "apple-developer-releases"
+    },
+    {
       "id": "https://developer.apple.com/news/releases/?id=09142026d",
       "vendor": "apple",
       "family": "tvOS",
@@ -1952,6 +2122,20 @@
       "source": "apple-developer-releases"
     },
     {
+      "id": "https://developer.apple.com/news/releases/?id=09142026e",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "release",
+      "beta": null,
+      "build": "24M362",
+      "title": "visionOS 27.0 (24M362)",
+      "date": "2026-09-14T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260914e/",
+      "source": "apple-developer-releases"
+    },
+    {
       "id": "https://developer.apple.com/news/releases/?id=09142026f",
       "vendor": "apple",
       "family": "watchOS",
@@ -1963,62 +2147,6 @@
       "title": "watchOS 27.0 (24R364)",
       "date": "2026-09-14T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260914f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260914a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24A437",
-      "title": "iOS 27.0 (24A437)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260914b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24A437",
-      "title": "iPadOS 27.0 (24A437)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260914c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "26A428",
-      "title": "macOS 27.0 (26A428)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260914e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "release",
-      "beta": null,
-      "build": "24M362",
-      "title": "visionOS 27.0 (24M362)",
-      "date": "2026-09-14T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260914e/",
       "source": "apple-developer-releases"
     },
     {
@@ -2052,7 +2180,7 @@
       "line": "23H2"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260911a/",
+      "id": "https://developer.apple.com/news/releases/?id=09112026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -2063,6 +2191,90 @@
       "title": "iOS 27.0 RC (24A437)",
       "date": "2026-09-11T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260911a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "24A435",
+      "title": "iOS 27.0 RC (24A435)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "24A435",
+      "title": "iPadOS 27.0 RC (24A435)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026c",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "26A428",
+      "title": "macOS 27.0 RC (26A428)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909c/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026d",
+      "vendor": "apple",
+      "family": "tvOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "24J360",
+      "title": "tvOS 27.0 RC (24J360)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909d/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026e",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "24M362",
+      "title": "visionOS 27.0 RC (24M362)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909e/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=09092026f",
+      "vendor": "apple",
+      "family": "watchOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "rc",
+      "beta": null,
+      "build": "24R363",
+      "title": "watchOS 27.0 RC (24R363)",
+      "date": "2026-09-09T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260909f/",
       "source": "apple-developer-releases"
     },
     {
@@ -2077,90 +2289,6 @@
       "title": "iPadOS 26.7 (23H24)",
       "date": "2026-09-09T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260909g/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24A435",
-      "title": "iOS 27.0 RC (24A435)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24A435",
-      "title": "iPadOS 27.0 RC (24A435)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "26A428",
-      "title": "macOS 27.0 RC (26A428)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24J360",
-      "title": "tvOS 27.0 RC (24J360)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24M362",
-      "title": "visionOS 27.0 RC (24M362)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260909f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "rc",
-      "beta": null,
-      "build": "24R363",
-      "title": "watchOS 27.0 RC (24R363)",
-      "date": "2026-09-09T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260909f/",
       "source": "apple-developer-releases"
     },
     {
@@ -2192,7 +2320,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831a/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -2206,7 +2334,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831b/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -2220,7 +2348,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831c/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -2234,7 +2362,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831d/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -2248,7 +2376,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831e/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -2262,7 +2390,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260831f/",
+      "id": "https://developer.apple.com/news/releases/?id=08312026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -2306,7 +2434,7 @@
       "line": "3.8"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824a/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -2320,7 +2448,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824b/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -2334,7 +2462,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824c/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -2348,7 +2476,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824d/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -2362,7 +2490,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824e/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -2376,7 +2504,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260824f/",
+      "id": "https://developer.apple.com/news/releases/?id=08242026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -2387,6 +2515,118 @@
       "title": "watchOS 27.0 beta 7 (24R5358a)",
       "date": "2026-08-24T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260824f/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "24A5418b",
+      "title": "iOS 27.0 beta 6 (24A5418b)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "24A5418b",
+      "title": "iPadOS 27.0 beta 6 (24A5418b)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026c",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "26A5416b",
+      "title": "macOS 27.0 beta 6 (26A5416b)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817c/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026d",
+      "vendor": "apple",
+      "family": "tvOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "24J5353b",
+      "title": "tvOS 27.0 beta 6 (24J5353b)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817d/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026e",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "24M5355a",
+      "title": "visionOS 27.0 beta 6 (24M5355a)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817e/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026f",
+      "vendor": "apple",
+      "family": "watchOS",
+      "version": "27.0",
+      "major": 27,
+      "stage": "beta",
+      "beta": 6,
+      "build": "24R5353a",
+      "title": "watchOS 27.0 beta 6 (24R5353a)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817f/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026g",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "26.6.1",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23G83",
+      "title": "iOS 26.6.1 (23G83)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817g/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=08172026h",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "26.6.1",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23G83",
+      "title": "iPadOS 26.6.1 (23G83)",
+      "date": "2026-08-17T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260817h/",
       "source": "apple-developer-releases"
     },
     {
@@ -2446,119 +2686,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260817a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "24A5418b",
-      "title": "iOS 27.0 beta 6 (24A5418b)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "24A5418b",
-      "title": "iPadOS 27.0 beta 6 (24A5418b)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "26A5416b",
-      "title": "macOS 27.0 beta 6 (26A5416b)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "24J5353b",
-      "title": "tvOS 27.0 beta 6 (24J5353b)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "24M5355a",
-      "title": "visionOS 27.0 beta 6 (24M5355a)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "27.0",
-      "major": 27,
-      "stage": "beta",
-      "beta": 6,
-      "build": "24R5353a",
-      "title": "watchOS 27.0 beta 6 (24R5353a)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817g/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "26.6.1",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G83",
-      "title": "iOS 26.6.1 (23G83)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817g/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260817h/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.6.1",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G83",
-      "title": "iPadOS 26.6.1 (23G83)",
-      "date": "2026-08-17T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260817h/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260810a/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6.1",
@@ -2572,7 +2700,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810b/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6.1",
@@ -2586,7 +2714,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810c/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6.2",
@@ -2600,7 +2728,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810d/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026d",
       "vendor": "apple",
       "family": "iOS",
       "version": "18.7.10",
@@ -2614,7 +2742,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810e/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026e",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "18.7.10",
@@ -2628,7 +2756,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810f/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026f",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -2642,7 +2770,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810g/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026g",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -2656,7 +2784,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810h/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026h",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -2670,7 +2798,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810i/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026i",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -2684,7 +2812,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810j/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026j",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -2698,7 +2826,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260810k/",
+      "id": "https://developer.apple.com/news/releases/?id=08102026k",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -2727,6 +2855,48 @@
       "line": "3.8"
     },
     {
+      "id": "https://developer.apple.com/news/releases/?id=07272026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "26.6",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23G71",
+      "title": "iOS 26.6 (23G71)",
+      "date": "2026-07-27T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260727a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=07272026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "26.6",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23G71",
+      "title": "iPadOS 26.6 (23G71)",
+      "date": "2026-07-27T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260727b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=07272026c",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "26.6",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "25G72",
+      "title": "macOS 26.6 (25G72)",
+      "date": "2026-07-27T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260727c/",
+      "source": "apple-developer-releases"
+    },
+    {
       "id": "https://developer.apple.com/news/releases/?id=07272026d",
       "vendor": "apple",
       "family": "tvOS",
@@ -2738,6 +2908,20 @@
       "title": "tvOS 26.6 (23L773)",
       "date": "2026-07-27T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260727d/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=07272026e",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "26.6",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23O770",
+      "title": "visionOS 26.6 (23O770)",
+      "date": "2026-07-27T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260727e/",
       "source": "apple-developer-releases"
     },
     {
@@ -2755,63 +2939,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260727a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G71",
-      "title": "iOS 26.6 (23G71)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260727b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23G71",
-      "title": "iPadOS 26.6 (23G71)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260727c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "25G72",
-      "title": "macOS 26.6 (25G72)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260727e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "26.6",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23O770",
-      "title": "visionOS 26.6 (23O770)",
-      "date": "2026-07-27T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260727e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260720k/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026k",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -2825,7 +2953,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720l/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026l",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -2839,7 +2967,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720a/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -2853,7 +2981,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720b/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -2867,7 +2995,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720c/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -2881,7 +3009,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720d/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -2895,7 +3023,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720e/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -2909,7 +3037,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720f/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -2923,7 +3051,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720g/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026g",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -2937,7 +3065,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720h/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026h",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -2951,7 +3079,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720i/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026i",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -2965,7 +3093,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260720j/",
+      "id": "https://developer.apple.com/news/releases/?id=07202026j",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -3039,7 +3167,7 @@
       "line": "3.8"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713a/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -3053,7 +3181,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713b/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -3067,7 +3195,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713c/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -3081,7 +3209,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713d/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -3095,7 +3223,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713e/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -3109,7 +3237,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260713f/",
+      "id": "https://developer.apple.com/news/releases/?id=07132026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -3123,7 +3251,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706a/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -3137,7 +3265,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706b/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -3151,7 +3279,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706c/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -3165,7 +3293,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706d/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -3179,7 +3307,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706e/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -3193,7 +3321,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706f/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -3207,7 +3335,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706g/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026g",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -3221,7 +3349,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706h/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026h",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -3235,7 +3363,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706i/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026i",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -3249,7 +3377,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706j/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026j",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -3263,7 +3391,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706k/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026k",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -3277,7 +3405,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260706l/",
+      "id": "https://developer.apple.com/news/releases/?id=07062026l",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -3381,7 +3509,7 @@
       "line": "3.8"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629a/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.5.2",
@@ -3395,7 +3523,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629b/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.5.2",
@@ -3409,7 +3537,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629c/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.5.2",
@@ -3423,7 +3551,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629d/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026d",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -3437,7 +3565,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629e/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026e",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -3451,7 +3579,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629f/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026f",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -3465,7 +3593,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629g/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026g",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -3479,7 +3607,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629h/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026h",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -3493,7 +3621,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260629i/",
+      "id": "https://developer.apple.com/news/releases/?id=06292026i",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -3507,7 +3635,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260623a/",
+      "id": "https://developer.apple.com/news/releases/?id=06232026a",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -3521,7 +3649,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260622a/",
+      "id": "https://developer.apple.com/news/releases/?id=06222026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -3535,7 +3663,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260622b/",
+      "id": "https://developer.apple.com/news/releases/?id=06222026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -3549,7 +3677,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260622c/",
+      "id": "https://developer.apple.com/news/releases/?id=06222026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -3563,7 +3691,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260622d/",
+      "id": "https://developer.apple.com/news/releases/?id=06222026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -3577,7 +3705,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260622e/",
+      "id": "https://developer.apple.com/news/releases/?id=06222026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -3637,7 +3765,7 @@
       "summary": "Second Clutch"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615a/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -3651,7 +3779,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615b/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -3665,7 +3793,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615c/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -3679,7 +3807,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615d/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -3693,7 +3821,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615e/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -3707,7 +3835,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260615f/",
+      "id": "https://developer.apple.com/news/releases/?id=06152026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -3752,7 +3880,7 @@
       "summary": "Second Clutch"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608b/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026b",
       "vendor": "apple",
       "family": "iOS",
       "version": "27.0",
@@ -3766,7 +3894,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608c/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026c",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "27.0",
@@ -3780,7 +3908,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608d/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026d",
       "vendor": "apple",
       "family": "macOS",
       "version": "27.0",
@@ -3794,7 +3922,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608e/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026e",
       "vendor": "apple",
       "family": "tvOS",
       "version": "27.0",
@@ -3808,7 +3936,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608f/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026f",
       "vendor": "apple",
       "family": "visionOS",
       "version": "27.0",
@@ -3822,7 +3950,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260608g/",
+      "id": "https://developer.apple.com/news/releases/?id=06082026g",
       "vendor": "apple",
       "family": "watchOS",
       "version": "27.0",
@@ -3850,7 +3978,7 @@
       "source": "android-build-numbers"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260601a/",
+      "id": "https://developer.apple.com/news/releases/?id=06012026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.5.1",
@@ -3864,7 +3992,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260601b/",
+      "id": "https://developer.apple.com/news/releases/?id=06012026b",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.5.1",
@@ -3878,7 +4006,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526a/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026a",
       "vendor": "apple",
       "family": "iOS",
       "version": "26.6",
@@ -3892,7 +4020,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526b/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026b",
       "vendor": "apple",
       "family": "iPadOS",
       "version": "26.6",
@@ -3906,7 +4034,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526c/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026c",
       "vendor": "apple",
       "family": "macOS",
       "version": "26.6",
@@ -3920,7 +4048,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526d/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026d",
       "vendor": "apple",
       "family": "tvOS",
       "version": "26.6",
@@ -3934,7 +4062,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526e/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026e",
       "vendor": "apple",
       "family": "visionOS",
       "version": "26.6",
@@ -3948,7 +4076,7 @@
       "source": "apple-developer-releases"
     },
     {
-      "id": "https://developer.apple.com/news/releases/release-20260526f/",
+      "id": "https://developer.apple.com/news/releases/?id=05262026f",
       "vendor": "apple",
       "family": "watchOS",
       "version": "26.6",
@@ -3959,6 +4087,118 @@
       "title": "watchOS 26.6 beta (23U5025e)",
       "date": "2026-05-26T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260526f/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026a",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23F77",
+      "title": "iOS 26.5 (23F77)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511a/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026b",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23F77",
+      "title": "iPadOS 26.5 (23F77)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511b/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026c",
+      "vendor": "apple",
+      "family": "macOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "25F71",
+      "title": "macOS 26.5 (25F71)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511c/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026d",
+      "vendor": "apple",
+      "family": "tvOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23L471",
+      "title": "tvOS 26.5 (23L471)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511d/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026e",
+      "vendor": "apple",
+      "family": "visionOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23O471",
+      "title": "visionOS 26.5 (23O471)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511e/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026f",
+      "vendor": "apple",
+      "family": "watchOS",
+      "version": "26.5",
+      "major": 26,
+      "stage": "release",
+      "beta": null,
+      "build": "23T570",
+      "title": "watchOS 26.5 (23T570)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511f/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026g",
+      "vendor": "apple",
+      "family": "iOS",
+      "version": "18.7.9",
+      "major": 18,
+      "stage": "release",
+      "beta": null,
+      "build": "22H355",
+      "title": "iOS 18.7.9 (22H355)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511g/",
+      "source": "apple-developer-releases"
+    },
+    {
+      "id": "https://developer.apple.com/news/releases/?id=05112026h",
+      "vendor": "apple",
+      "family": "iPadOS",
+      "version": "18.7.9",
+      "major": 18,
+      "stage": "release",
+      "beta": null,
+      "build": "22H355",
+      "title": "iPadOS 18.7.9 (22H355)",
+      "date": "2026-05-11T17:00:00Z",
+      "url": "https://developer.apple.com/news/releases/release-20260511h/",
       "source": "apple-developer-releases"
     },
     {
@@ -4029,118 +4269,6 @@
       "title": "iPadOS 15.8.8 (19H422)",
       "date": "2026-05-11T17:00:00Z",
       "url": "https://developer.apple.com/news/releases/release-20260511m/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511a/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23F77",
-      "title": "iOS 26.5 (23F77)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511a/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511b/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23F77",
-      "title": "iPadOS 26.5 (23F77)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511b/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511c/",
-      "vendor": "apple",
-      "family": "macOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "25F71",
-      "title": "macOS 26.5 (25F71)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511c/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511d/",
-      "vendor": "apple",
-      "family": "tvOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23L471",
-      "title": "tvOS 26.5 (23L471)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511d/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511e/",
-      "vendor": "apple",
-      "family": "visionOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23O471",
-      "title": "visionOS 26.5 (23O471)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511e/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511f/",
-      "vendor": "apple",
-      "family": "watchOS",
-      "version": "26.5",
-      "major": 26,
-      "stage": "release",
-      "beta": null,
-      "build": "23T570",
-      "title": "watchOS 26.5 (23T570)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511f/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511g/",
-      "vendor": "apple",
-      "family": "iOS",
-      "version": "18.7.9",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H355",
-      "title": "iOS 18.7.9 (22H355)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511g/",
-      "source": "apple-developer-releases"
-    },
-    {
-      "id": "https://developer.apple.com/news/releases/release-20260511h/",
-      "vendor": "apple",
-      "family": "iPadOS",
-      "version": "18.7.9",
-      "major": 18,
-      "stage": "release",
-      "beta": null,
-      "build": "22H355",
-      "title": "iPadOS 18.7.9 (22H355)",
-      "date": "2026-05-11T17:00:00Z",
-      "url": "https://developer.apple.com/news/releases/release-20260511h/",
       "source": "apple-developer-releases"
     },
     {

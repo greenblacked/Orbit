@@ -17,7 +17,7 @@ import {
   sortReleases,
   withLine,
 } from '../deploy/releases.js';
-import apple, { FEED_URL, parseFeed, parseTitle } from '../deploy/sources/apple.js';
+import apple, { FEED_URL, canonicalId, parseFeed, parseTitle } from '../deploy/sources/apple.js';
 
 const FEED = readFileSync(fileURLToPath(new URL('./fixtures/releases.rss', import.meta.url)), 'utf8');
 
@@ -257,6 +257,33 @@ describe('parseFeed edge cases', () => {
     assert.deepEqual([mac.family, mac.stage, mac.beta], ['macOS', 'rc', null]);
     assert.equal(mac.url, 'https://developer.apple.com/x?a=1&b=2');
     assert.equal(mac.id, mac.url); // no guid: the link is the id
+  });
+
+  it('maps the release-YYYYMMDDx/ link form to the stable ?id=MMDDYYYYx id', () => {
+    const base = 'https://developer.apple.com/news/releases/';
+    const moved = (title, date, slug) =>
+      `<item><title>${title}</title><link>${base}${slug}</link><guid>${base}${slug}</guid>` +
+      `<pubDate>${date}</pubDate></item>`;
+    const [tv] = parseFeed(rss(moved('tvOS 27.2.1 (24K157)', 'Mon, 07 Dec 2026 10:00:00 PST', 'release-20261207b/')));
+    assert.equal(tv.id, `${base}?id=12072026b`);
+    assert.equal(tv.url, `${base}release-20261207b/`);
+    assert.equal(canonicalId(`${base}?id=12072026b`), `${base}?id=12072026b`);
+    assert.equal(canonicalId(`${base}release-20261207/`), `${base}?id=12072026`);
+    assert.equal(canonicalId('https://developer.apple.com/x?a=1'), 'https://developer.apple.com/x?a=1');
+    assert.equal(canonicalId('https://evil.example/news/releases/release-20261207b/'),
+      'https://evil.example/news/releases/release-20261207b/');
+  });
+
+  it('merges a release seen under both link forms into one row', () => {
+    const base = 'https://developer.apple.com/news/releases/';
+    const stored = parseFeed(rss(item('macOS 27.3 beta 2 (26C5047e)', 'Mon, 16 Nov 2026 10:00:00 PST', '11162026c')));
+    const fresh = parseFeed(rss(
+      `<item><title>macOS 27.3 beta 2 (26C5047e)</title><link>${base}release-20261116c/</link>` +
+        `<guid>${base}release-20261116c/</guid><pubDate>Mon, 16 Nov 2026 10:00:00 PST</pubDate></item>`,
+    ));
+    const merged = mergeReleases(stored, fresh);
+    assert.equal(merged.length, 1);
+    assert.equal(merged[0].id, `${base}?id=11162026c`);
   });
 
   it('drops items with a bad date, a foreign link or a non-https link', () => {

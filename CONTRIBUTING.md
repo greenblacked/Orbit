@@ -19,7 +19,7 @@ Exempt, because they are not working branches: the long-lived branches `main` an
 
 1. Branch from `dev`: `git switch -c feat/my-change dev`.
 2. Make the change and run the checks below.
-3. Open a pull request into `dev`, one change per pull request, and fill in the template. `ci` and `security` must be green and every review thread answered.
+3. Open a pull request into `dev`, one change per pull request, and fill in the template. `ci`, `security` and `attribution` must be green and every review thread answered.
 4. When a batch is ready, the owner promotes `dev` to `main` with a pull request and a merge commit, never a squash. The push to `main` uploads a Preview at `https://stage.orbit.szolotov.com`, behind Cloudflare Access and for the owner only. There is no `stage` branch.
 5. The owner releases from `main` with the **Cut release** workflow. Nothing else deploys production. Only the owner merges.
 
@@ -47,6 +47,9 @@ The browser tests need Playwright and a Chromium: `python -m pip install --requi
 - A change to the pipeline (`.github/workflows/`, `deploy/`, `scripts/check_*.py`) is its own commit and its own pull request.
 - Sign-off (the Developer Certificate of Origin) is not required. By contributing you agree that your work is released under the [MIT licence](LICENSE).
 - Commits carry your name and nobody else's: no tool attribution, no generated-by footers.
+- The `attribution` check scans pull request titles, descriptions and commit messages. It ignores review comments and skips the description on Dependabot updates.
+- For same-repository changes into `dev` or `main`, the write job runs `scripts/check_attribution.py` from the target commit. It removes recognized credit lines and checks for concurrent edits before saving. The one exception is the promotion from `dev` that first brings the script to `main`: it reads the script from `dev`'s tip, which only holds merged pull requests. Forks and other branches without that script get read-only validation.
+- Edit the title or description to clear a finding. The workflow never rewrites history. To reword your own feature commit, use `git rebase -i` on the appropriate range and `git push --force-with-lease` after checking the remote tip.
 
 ## Other things to know
 
