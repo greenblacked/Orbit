@@ -212,6 +212,17 @@ describe('src/data/releases.json', () => {
     }
   });
 
+  it('lists each Apple build as a release once', () => {
+    // An unlabelled Apple RC shares its build with the release (markUnlabelledCandidates).
+    const seen = new Map();
+    for (const r of payload.releases) {
+      if (r.vendor !== 'apple' || r.stage !== 'release') continue;
+      const key = `${r.family} ${r.version} (${r.build})`;
+      assert.ok(!seen.has(key), `${key} is a release twice: ${seen.get(key)} and ${r.id}`);
+      seen.set(key, r.id);
+    }
+  });
+
   it('keeps every source under 80% of the per-source cap', () => {
     const counts = {};
     for (const r of payload.releases) counts[r.source] = (counts[r.source] ?? 0) + 1;

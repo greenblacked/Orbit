@@ -233,7 +233,33 @@ function union(a, b) {
       }
     }
   }
-  return [...byId.values()].sort(byNewest);
+  return markUnlabelledCandidates([...byId.values()].sort(byNewest));
+}
+
+const APPLE_SOURCE = 'apple-developer-releases';
+
+/**
+ * The list with Apple's unlabelled release candidates marked as `rc`. Apple can post a release
+ * candidate under the bare version and build, with no "RC" in its title, and then post the
+ * final release with the same build days later (iPadOS 26.7.4 (23H226) on 7 and 14 December
+ * 2026). Read alone, the first post looks like a release, so the build would be listed twice.
+ * When two or more `release` rows of the Apple feed share family, version and build, every one
+ * dated before the newest is that release's candidate: its stage becomes `rc` (beta stays
+ * null, as for a bare "RC"). Rows of one date are left alone, and no other source is touched.
+ * Expects the list newest first.
+ */
+export function markUnlabelledCandidates(list) {
+  const newest = new Map();
+  for (const release of list) {
+    if (release.source !== APPLE_SOURCE || release.stage !== 'release' || !release.build) continue;
+    const key = `${release.family}\u0000${release.version}\u0000${release.build}`;
+    if (!newest.has(key)) newest.set(key, release.date);
+  }
+  return list.map((release) => {
+    if (release.source !== APPLE_SOURCE || release.stage !== 'release' || !release.build) return release;
+    const date = newest.get(`${release.family}\u0000${release.version}\u0000${release.build}`);
+    return date && release.date < date ? { ...release, stage: 'rc', beta: null } : release;
+  });
 }
 
 /** Union of releases by id (later entries win), newest first, with no cap. For adapters. */

@@ -10,6 +10,7 @@ import { FAMILIES, VENDORS, familyIds } from '../deploy/families.js';
 import {
   MAX_RELEASES_PER_SOURCE,
   isLine,
+  markUnlabelledCandidates,
   mergeReleases,
   mergeReleasesChecked,
   parseDate,
@@ -353,6 +354,48 @@ describe('mergeReleases', () => {
     assert.equal(sorted.length, MAX_RELEASES_PER_SOURCE + 20);
     assert.equal(sorted[0].id, `x-${MAX_RELEASES_PER_SOURCE + 19}`);
     assert.equal(mergeReleasesChecked([], sorted).dropped.x, 20);
+  });
+
+  const apple = (id, date, extra = {}) =>
+    r(id, date, {
+      source: 'apple-developer-releases', vendor: 'apple', family: 'iPadOS', version: '26.7.4',
+      stage: 'release', beta: null, build: '23H226', ...extra,
+    });
+
+  it('marks an Apple release posted again with the same build as its RC', () => {
+    // Apple posted iPadOS 26.7.4 (23H226) on 7 December 2026 as the RC, with no "RC" in the
+    // title, and again on 14 December as the release.
+    const rc = apple('?id=12072026a', '2026-12-07T18:00:00Z');
+    const final = apple('?id=12142026a', '2026-12-14T18:00:00Z');
+    for (const merged of [mergeReleases([rc], [final]), mergeReleases([final, rc], []), sortReleases([rc, final])]) {
+      assert.deepEqual(merged.map((x) => [x.id, x.stage, x.beta]), [
+        ['?id=12142026a', 'release', null],
+        ['?id=12072026a', 'rc', null],
+      ]);
+    }
+    // Until the release is posted, the RC is all there is, and it reads as a release.
+    assert.equal(mergeReleases([rc], [])[0].stage, 'release');
+  });
+
+  it('leaves other repeats alone', () => {
+    const final = apple('b', '2026-12-14T18:00:00Z');
+    const cases = [
+      // Same day: not an RC and its release, so nothing is guessed.
+      [apple('a', '2026-12-14T18:00:00Z'), final],
+      // Another build, version or family.
+      [apple('a', '2026-12-07T18:00:00Z', { build: '23H225' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { version: '26.7.3' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { family: 'iOS' }), final],
+      // Already a beta or an RC.
+      [apple('a', '2026-12-07T18:00:00Z', { stage: 'rc', beta: 2 }), final],
+      // Another source, or no build.
+      [apple('a', '2026-12-07T18:00:00Z', { source: 'other' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { build: '' }), apple('b', '2026-12-14T18:00:00Z', { build: '' })],
+    ];
+    for (const list of cases) {
+      const before = [...list].sort((x, y) => (x.date < y.date ? 1 : -1));
+      assert.deepEqual(markUnlabelledCandidates(before), before);
+    }
   });
 
   it('reports nothing dropped when every source fits', () => {
