@@ -23,7 +23,7 @@ in the iOS Simulator runtime.
 | Simulator of this model is created on the runtime | The runtime supports one of the model names and `simctl create` works | `untested` |
 | System boots and finishes startup | `simctl bootstatus -b` returns | `fail` when the simulator refuses to boot; `warn` when it is still booting after 10 minutes, which a slow runner can cause |
 | Running system reports the released build | The simulator reports the build in the snapshot | `warn`, naming both builds: Apple can ship a simulator runtime under its own build |
-| Settings opens | `simctl launch` starts the platform's Settings app | `fail` when the launch is refused; `untested` when the runtime has no such app or the tool did not run |
+| Settings opens | `simctl launch` starts the platform's Settings app | `fail` when the launch is refused; `warn` when the simulator stopped by itself after startup; `untested` when the runtime has no such app or the tool did not run |
 | Screenshot of the running system is captured | `simctl io screenshot` writes a PNG | `untested`: a missing picture says nothing about the system |
 | No simulator crash reports during the run | No new crash report of a simulator process appears on the runner | `warn`, with the report names; `untested` when the reports cannot be read |
 | Physical device | Never | Always `untested` |

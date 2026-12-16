@@ -283,6 +283,23 @@ class Xcode:
             return []
         return [r for r in listed if isinstance(r, dict)] if isinstance(listed, list) else []
 
+    def device_state(self, udid: str) -> str:
+        """``Booted``, ``Shutdown`` and so on for one simulator, or an empty string."""
+        done = self.simctl("list", "devices", "--json")
+        if not done.ok or len(done.out) > MAX_JSON_BYTES:
+            return ""
+        try:
+            listed = json.loads(done.out).get("devices")
+        except (ValueError, AttributeError):
+            return ""
+        if not isinstance(listed, dict):
+            return ""
+        for devices in listed.values():
+            for device in devices if isinstance(devices, list) else []:
+                if isinstance(device, dict) and device.get("udid") == udid:
+                    return clean(device.get("state", ""), 40)
+        return ""
+
     def download_platform(self, platform: str, version: str, timeout: float) -> Completed:
         return self.call(
             [XCODEBUILD, "-downloadPlatform", platform, "-buildVersion", version], timeout
@@ -564,16 +581,38 @@ def boot_check(booted: Completed, timeout: float) -> Check:
     return Check(CHECK_BOOT, "fail", clean(f"Did not boot: {booted.said}"))
 
 
+def stopped(xcode: Xcode, udid: str) -> Check | None:
+    """A check that says the simulator stopped by itself, or None while it still runs.
+
+    A simulator that booted and then went down is neither a Settings app that refuses to
+    open nor a runtime without one. It is worth a warning under its own name: a small
+    runner can lose a simulator, and a broken system can too.
+    """
+    state = xcode.device_state(udid)
+    if not state or state == "Booted":
+        return None
+    detail = (
+        f"The simulator stopped by itself after startup (state {state}); Settings was not opened"
+    )
+    return Check(CHECK_SETTINGS, "warn", clean(detail))
+
+
 def settings_check(xcode: Xcode, udid: str, app: str) -> Check:
-    if not xcode.simctl("get_app_container", udid, app).ok:
-        return Check(CHECK_SETTINGS, "untested", f"{app} is not in this runtime")
+    found = xcode.simctl("get_app_container", udid, app)
+    if not found.ok:
+        if found.tooling:
+            detail = clean(f"The lookup could not be run: {found.said}")
+            return Check(CHECK_SETTINGS, "untested", detail)
+        gone = stopped(xcode, udid)
+        return gone or Check(CHECK_SETTINGS, "untested", f"{app} is not in this runtime")
     launched = xcode.simctl("launch", udid, app)
     if launched.ok:
         return Check(CHECK_SETTINGS, "pass")
     if launched.tooling:
         detail = clean(f"The launch could not be run: {launched.said}")
         return Check(CHECK_SETTINGS, "untested", detail)
-    return Check(CHECK_SETTINGS, "fail", clean(f"Settings did not open: {launched.said}"))
+    gone = stopped(xcode, udid)
+    return gone or Check(CHECK_SETTINGS, "fail", clean(f"Settings did not open: {launched.said}"))
 
 
 def screenshot_check(shot: Completed, path: Path) -> Check:

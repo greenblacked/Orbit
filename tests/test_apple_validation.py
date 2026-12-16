@@ -79,6 +79,7 @@ class FakeTools:
         self.calls: list[list[str]] = []
         self.envs: list[dict | None] = []
         self.macos = ("27.3", "26C62")
+        self.state = "Booted"
 
     def __call__(self, argv, timeout, env=None):
         self.calls.append(list(argv))
@@ -98,6 +99,10 @@ class FakeTools:
         if verb in self.fail:
             code, err = self.fail[verb]
             return av.Completed(code, "", err)
+        if verb == "list" and argv[3] == "devices":
+            listed = {"com.apple.CoreSimulator.SimRuntime.iOS-27-3": [{"udid": UDID}]}
+            listed["com.apple.CoreSimulator.SimRuntime.iOS-27-3"][0]["state"] = self.state
+            return av.Completed(0, json.dumps({"devices": listed}), "")
         if verb == "list":
             return av.Completed(0, json.dumps({"runtimes": self.runtimes}), "")
         if verb == "create":
@@ -434,6 +439,22 @@ def test_a_screenshot_that_cannot_be_taken_is_untested_not_failed(tmp_path):
     tools = FakeTools([runtime()], fail={"io": (1, "no display")})
     (doc,) = run_platform(tmp_path, "iOS", tools, IPHONE)
     assert doc["status"] == "warn" and statuses(doc)[av.CHECK_SCREENSHOT] == "untested"
+
+
+@pytest.mark.parametrize("verb", ["get_app_container", "launch"])
+def test_a_simulator_that_stops_by_itself_after_startup_is_a_warning_under_its_own_name(
+    tmp_path, verb
+):
+    tools = FakeTools(
+        [runtime()], fail={verb: (149, "Unable to lookup in current state: Shutdown")}
+    )
+    tools.state = "Shutdown"
+    (doc,) = run_platform(tmp_path, "iOS", tools, IPHONE)
+    settings = next(c for c in doc["checks"] if c["name"] == av.CHECK_SETTINGS)
+    assert settings["status"] == "warn" and doc["status"] == "warn"
+    assert settings["detail"] == (
+        "The simulator stopped by itself after startup (state Shutdown); Settings was not opened"
+    )
 
 
 def test_a_settings_app_missing_from_the_runtime_is_untested(tmp_path):
