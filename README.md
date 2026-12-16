@@ -172,7 +172,7 @@ The preferred rollback is a new patch release with the change reverted. The one-
 ├── scripts/               build, checks, preview, screenshots and the source probe (standard library only)
 ├── results/               one JSON file per publicly released, tested build
 ├── tests/                 Python and Node tests, fixtures
-├── docs/                  sigils.md, architecture.md, source-probe.md, adr/
+├── docs/                  sigils.md, architecture.md, source-probe.md, apple-validation.md, adr/
 └── .github/               workflows, issue and pull request templates, CODEOWNERS
 ```
 
