@@ -342,7 +342,7 @@
       "family": "iPadOS",
       "version": "26.7.4",
       "major": 26,
-      "stage": "release",
+      "stage": "rc",
       "beta": null,
       "build": "23H226",
       "title": "iPadOS 26.7.4 (23H226)",

@@ -7,21 +7,26 @@
   "status": "warn",
   "checks": [
     {
-      "name": "RouterOS CHR x86_64 candidate integration suite",
+      "name": "RouterOS CHR x86_64 boots under QEMU/KVM",
       "status": "pass",
-      "detail": "75 passed, 9 expected failures, 7 warnings, 0 skipped; no unexpected failures"
+      "detail": "Official 7.25.3 CHR image SHA-256 verified; system resource reports RouterOS 7.25.3, build time 2026-12-07 12:09:26."
     },
     {
-      "name": "Candidate archive digest pinned",
+      "name": "RouterOS CHR integration suite",
       "status": "pass",
-      "detail": "SHA-256 aa13e8edd7d6f3d0b3688f920dced84e0f0b6bca2d58c9167870f5c9093692f8; tested commit ac764d4bac3e6db6937fb90e46d2da0792abca1b"
+      "detail": "75 passed, 9 expected failures, 7 warnings, 10 subtests passed in 532.23 seconds; ops-toolbox GitHub Actions run 48386820699, job 148599463673, commit 037b5db7ec684adbae3f6ab711b107e96f32a214."
     },
     {
-      "name": "Physical hardware, Wi-Fi, RouterBOOT and deployment-specific configuration",
+      "name": "Physical hAP ax2 Qualcomm Wi-Fi, WPA3 and RouterBOOT",
       "status": "untested",
-      "detail": "Virtual CHR evidence only; no physical router validation"
+      "detail": "CHR is x86_64 virtual hardware; no physical hAP ax2 test was performed."
+    },
+    {
+      "name": "Home management bridge, guest/IoT isolation and DoH configuration",
+      "status": "untested",
+      "detail": "The CHR suite does not reproduce a physical home router configuration or independently validate CVE fixes."
     }
   ],
-  "testedAt": "2026-12-09T19:30:44Z",
-  "runner": "GitHub Actions ops-toolbox run 48384796989 attempt 1"
+  "testedAt": "2026-12-09T19:40:38Z",
+  "runner": "GitHub Actions ops-toolbox run 48386820699 (QEMU/KVM x86_64 CHR)"
 }

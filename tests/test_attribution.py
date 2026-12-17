@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -303,3 +304,177 @@ def test_the_required_check_is_named_attribution_and_reads_the_live_description(
 
 def test_no_checkout_keeps_a_credential():
     assert WORKFLOW.count("actions/checkout@") == WORKFLOW.count("persist-credentials: false")
+
+
+# --- the release gate -------------------------------------------------------------------
+
+CUT_RELEASE = (REPO / ".github" / "workflows" / "cut-release.yml").read_text(encoding="utf-8")
+RELEASE = (REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+LOG_FORMAT = "--format=%H%x1f%B%x1e"
+GIT = shutil.which("git")
+needs_git = pytest.mark.skipif(GIT is None, reason="git is not installed")
+
+
+def git(cwd, *args):
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Jane Doe",
+        "GIT_AUTHOR_EMAIL": "jane@example.com",
+        "GIT_COMMITTER_NAME": "Jane Doe",
+        "GIT_COMMITTER_EMAIL": "jane@example.com",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_CONFIG_NOSYSTEM": "1",
+    }
+    return subprocess.run(  # noqa: S603 - fixed git arguments in a temporary repository
+        [GIT, *args], cwd=cwd, env=env, capture_output=True, text=True, check=True
+    ).stdout
+
+
+@needs_git
+def test_parse_log_reads_git_log_records_with_multiline_messages(tmp_path):
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "feat: one", "-m", "Body line.")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: two")
+    commits = gate.parse_log(git(tmp_path, "log", LOG_FORMAT))
+    assert [c["message"].splitlines()[0] for c in commits] == ["fix: two", "feat: one"]
+    assert all(re.fullmatch(r"[0-9a-f]{40}", c["sha"]) for c in commits)
+    assert "Body line." in commits[1]["message"]
+
+
+def test_parse_log_of_nothing_is_no_commits():
+    assert gate.parse_log("") == []
+    assert gate.parse_log("\n") == []
+
+
+@needs_git
+def test_the_release_check_finds_a_trailer_in_a_shipped_commit(tmp_path):
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "feat: one")
+    git(tmp_path, "tag", "v0.1.0")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: two", "-m", TRAILER)
+    (tmp_path / "commits.log").write_text(git(tmp_path, "log", LOG_FORMAT, "v0.1.0..HEAD"))
+    (tmp_path / "notes.md").write_text("## What's Changed\n* fix: two by @jane in #2\n")
+    result = run(
+        "release", "--notes", str(tmp_path / "notes.md"), "--log", str(tmp_path / "commits.log")
+    )
+    assert result.returncode == 1
+    assert "::error title=Tooling attribution::commit " in result.stdout
+    assert "an attribution footer or trailer" in result.stdout
+    assert "already on main" in result.stderr
+    assert "rebase" not in result.stderr
+
+
+def test_the_release_check_finds_a_tool_name_in_the_notes_without_printing_it(tmp_path):
+    (tmp_path / "commits.log").write_text("")
+    notes = "## What's Changed\n* ::warning::" + TOOL + " wrote this by @jane in #3\n"
+    (tmp_path / "notes.md").write_text(notes)
+    result = run(
+        "release", "--notes", str(tmp_path / "notes.md"), "--log", str(tmp_path / "commits.log")
+    )
+    assert result.returncode == 1
+    assert result.stdout.startswith("::error title=Tooling attribution::release notes, line 2")
+    assert "wrote this" not in result.stdout + result.stderr
+    assert "pull request title" in result.stderr
+
+
+@needs_git
+def test_the_release_check_passes_clean_notes_and_commits(tmp_path):
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "feat: one", "-m", HUMAN_TRAILER)
+    (tmp_path / "commits.log").write_text(git(tmp_path, "log", LOG_FORMAT))
+    (tmp_path / "notes.md").write_text(
+        "## What's Changed\n* feat: one by @jane in #1\n\n**Full Changelog**: v0.1.0...v0.1.1\n"
+    )
+    result = run(
+        "release", "--notes", str(tmp_path / "notes.md"), "--log", str(tmp_path / "commits.log")
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "release notes and 1 commit(s)" in result.stdout
+
+
+def _step(workflow: str, name: str) -> str:
+    """One step of a workflow: up to the next step or the next job, whichever is first."""
+    start = workflow.index(f"      - name: {name}\n")
+    end = re.search(r"\n      - |\n  [a-z][\w-]*:\n", workflow[start + 1 :])
+    return workflow[start:] if end is None else workflow[start : start + 1 + end.start()]
+
+
+def test_cut_release_checks_attribution_after_the_green_gate_and_before_tagging():
+    gate_at = CUT_RELEASE.index("Require green ci and security")
+    check_at = CUT_RELEASE.index("Check the release for tooling attribution")
+    assert gate_at < check_at < CUT_RELEASE.index("Create the annotated tag object")
+    step = _step(CUT_RELEASE, "Check the release for tooling attribution")
+    assert "releases/generate-notes" in step
+    assert '-f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA"' in step
+    assert "git log --format='%H%x1f%B%x1e' \"$range\"" in step
+    assert 'check_attribution.py" release --notes' in step
+    assert "${{" not in step.split("run: |", 1)[1], "values reach the shell through env: only"
+
+
+def test_release_checks_attribution_and_publishes_the_notes_it_checked():
+    step = _step(RELEASE, "Create the GitHub release")
+    assert "--generate-notes" not in step
+    check_at = step.index('check_attribution.py" release --notes')
+    create_at = step.index(
+        'gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$notes"'
+    )
+    assert step.index("already exists") < check_at < create_at
+    assert '-f tag_name="$TAG"' in step
+    assert '--exclude "$TAG"' in step
+    assert "${{" not in step.split("run: |", 1)[1], "values reach the shell through env: only"
+
+
+@needs_git
+def test_the_release_range_skips_a_tag_that_was_never_released(tmp_path):
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "feat: one")
+    git(tmp_path, "tag", "v0.1.0")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: two")
+    git(tmp_path, "tag", "v0.1.1")  # pushed by hand and refused: no release
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "fix: three")
+    git(tmp_path, "tag", "v0.1.2")
+    previous = git(
+        tmp_path,
+        "describe",
+        "--tags",
+        "--abbrev=0",
+        "--match",
+        "v0.1.0",
+        "--exclude",
+        "v0.1.2",
+        "HEAD",
+    ).strip()
+    assert previous == "v0.1.0"
+
+
+@needs_git
+def test_a_separator_byte_in_a_commit_message_refuses_the_release(tmp_path):
+    git(tmp_path, "init", "-q")
+    message = "fix: ok\n\n\x1e" + FOOTER + "\n"
+    (tmp_path / "message").write_text(message)
+    git(tmp_path, "commit", "-q", "--allow-empty", "-F", str(tmp_path / "message"))
+    (tmp_path / "commits.log").write_text(git(tmp_path, "log", LOG_FORMAT))
+    (tmp_path / "notes.md").write_text("")
+    with pytest.raises(ValueError):
+        gate.parse_log((tmp_path / "commits.log").read_text())
+    result = run(
+        "release", "--notes", str(tmp_path / "notes.md"), "--log", str(tmp_path / "commits.log")
+    )
+    assert result.returncode == 1
+    assert "cannot read the commit log" in result.stdout
+    assert "Generated" not in result.stdout + result.stderr
+
+
+def test_parse_log_refuses_a_record_without_a_full_sha():
+    with pytest.raises(ValueError):
+        gate.parse_log("not-a-sha\x1ffix: a\n\x1e")
+    with pytest.raises(ValueError):
+        gate.parse_log("d" * 40 + "\x1e")
+
+
+def test_both_release_workflows_start_the_range_at_a_published_release():
+    for text in (CUT_RELEASE, RELEASE):
+        assert "repos/$GH_REPO/releases?per_page=100" in text
+        assert "select(.draft | not) | .tag_name" in text
+        assert 'match+=(--match "$released")' in text
+        assert "--match 'v[0-9]*" not in text

@@ -67,6 +67,11 @@ jobs:
       - name: Create the GitHub release
         # A re-run after a partial failure has to be safe to repeat rather than erroring
         # on "release already exists": if the release exists there is nothing to do.
+        # Before it publishes, the notes GitHub generates for the tag and the commits
+        # since the previous release are checked for tooling attribution, the same check
+        # Cut release runs before it tags; this one is for a tag pushed by hand. The notes
+        # are published from the file that was checked, so what is checked is what ships.
+        # They are titles and names other people chose, so they are never printed.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -74,9 +79,30 @@ jobs:
           set -Eeuo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "release $TAG already exists"
-          else
-            gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+            exit 0
           fi
+          notes="$RUNNER_TEMP/release-notes.md"
+          log="$RUNNER_TEMP/release-commits.log"
+          gh api --method POST "repos/$GH_REPO/releases/generate-notes" \
+            -f tag_name="$TAG" --jq .body >"$notes"
+          # The range starts at the newest published release below this commit, not at
+          # the newest tag: a tag pushed by hand that this check refused has no release,
+          # so its commits are still checked by the next one.
+          match=()
+          while IFS= read -r released; do
+            if [[ "$released" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              match+=(--match "$released")
+            fi
+          done < <(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq '.[] | select(.draft | not) | .tag_name')
+          range="$GITHUB_SHA"
+          if [ "${#match[@]}" -gt 0 ] && previous=$(git describe --tags --abbrev=0 \
+              "${match[@]}" --exclude "$TAG" "$GITHUB_SHA" 2>/dev/null); then
+            range="$previous..$GITHUB_SHA"
+          fi
+          git log --format='%H%x1f%B%x1e' "$range" >"$log"
+          python3 "$GITHUB_WORKSPACE/scripts/check_attribution.py" release --notes "$notes" --log "$log"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$notes"
 
   cloudflare:
     name: cloudflare

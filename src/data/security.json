@@ -71699,13 +71699,12 @@
       "checkedAt": "2026-12-16T06:53:33Z"
     },
     "https://developer.apple.com/news/releases/?id=12072026a": {
-      "status": "not-found",
+      "status": "not-applicable",
       "notes": [],
       "cves": [],
       "count": null,
       "patchLevel": null,
-      "checkedAt": "2026-12-16T06:53:33Z",
-      "source": "apple-security-releases"
+      "checkedAt": "2026-12-16T06:53:33Z"
     },
     "https://developer.apple.com/news/releases/?id=12072026b": {
       "status": "not-applicable",
