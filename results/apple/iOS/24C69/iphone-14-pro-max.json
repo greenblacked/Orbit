@@ -4,7 +4,7 @@
   "build": "24C69",
   "version": "27.3",
   "stage": "release",
-  "status": "untested",
+  "status": "warn",
   "checks": [
     { "name": "Update installs and the iPhone restarts to the Lock Screen", "status": "untested" },
     { "name": "Face ID and passcode unlock", "status": "untested" },
@@ -13,9 +13,17 @@
     { "name": "iCloud sync and a fresh backup", "status": "untested" },
     { "name": "Apple Pay and Wallet", "status": "untested" },
     { "name": "Banking, authenticator and messaging apps open and stay signed in", "status": "untested" },
-    { "name": "Battery and heat over the first 24 hours", "status": "untested" }
+    { "name": "Battery and heat over the first 24 hours", "status": "untested" },
+    { "name": "Simulator runtime for the released version is installed on the GitHub runner", "status": "pass", "detail": "iOS 27.3, build 24C64" },
+    { "name": "Simulator of this model is created on the runtime", "status": "pass", "detail": "iPhone 14 Pro Max" },
+    { "name": "System boots and finishes startup", "status": "pass" },
+    { "name": "Running system reports the released build", "status": "warn", "detail": "The simulator runtime is build 24C64, from the runtime's listing; the released build is 24C69. Apple can ship a simulator runtime under its own build." },
+    { "name": "Settings opens", "status": "untested", "detail": "The lookup could not be run: timed out after 120 seconds" },
+    { "name": "Screenshot of the running system is captured", "status": "pass" },
+    { "name": "No simulator crash reports during the run", "status": "pass" },
+    { "name": "Physical device: installing the update, Face ID or Touch ID, cellular, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "Simulator evidence only; not validated on the physical device" }
   ],
-  "testedAt": "2026-12-15T12:40:00Z",
-  "runner": "manual checklist on the device, not run yet",
+  "testedAt": "2026-12-16T15:39:15Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), iPhone 14 Pro Max simulator); manual checklist on the device, not run yet",
   "device": "iPhone 14 Pro Max"
 }
