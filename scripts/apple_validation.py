@@ -177,6 +177,7 @@ class Release:
     version: str
     build: str
     builds: tuple[str, ...] = ()  # every public build of the version, sorted; usually one
+    prereleases: tuple[str, ...] = ()  # beta and RC builds of the version, never run as it
 
     def __post_init__(self) -> None:
         if not self.builds:
@@ -391,31 +392,37 @@ def released(snapshot: object, family: str, version: str | None) -> Release | No
     candidate can never be validated into a result (ADR 0005). ``None`` when the snapshot
     lists no such release. Apple sometimes ships one version under two builds; ``builds``
     then holds both and ``settle_build`` picks the one that was actually run.
+    ``prereleases`` holds the beta and RC builds the snapshot lists under the same version,
+    so ``find_runtime`` never runs one of them as the release.
     """
     rows = snapshot.get("releases") if isinstance(snapshot, dict) else None
     if not isinstance(rows, list):
         raise ConfigError("the releases snapshot has no releases list")
     wanted = version_key(version) if version else None
     found: dict[tuple[int, ...], tuple[str, set[str]]] = {}
+    early: dict[tuple[int, ...], set[str]] = {}
     for row in rows:
         if not isinstance(row, dict) or row.get("vendor") != VENDOR or row.get("family") != family:
             continue
         number, build = row.get("version"), row.get("build")
-        if row.get("stage") != "release" or not isinstance(number, str):
+        if not isinstance(number, str) or not VERSION_RE.fullmatch(number):
             continue
-        if not VERSION_RE.fullmatch(number) or not isinstance(build, str):
-            continue
-        if not BUILD_RE.fullmatch(build):
+        if not isinstance(build, str) or not BUILD_RE.fullmatch(build):
             continue
         key = version_key(number)
         if wanted is not None and key != wanted:
             continue
-        found.setdefault(key, (number, set()))[1].add(build)
+        if row.get("stage") == "release":
+            found.setdefault(key, (number, set()))[1].add(build)
+        else:
+            early.setdefault(key, set()).add(build)
     if not found:
         return None
-    number, builds = found[max(found)]
+    key = max(found)
+    number, builds = found[key]
     ordered = tuple(sorted(builds))
-    return Release(family, number, ordered[0], ordered)
+    prereleases = tuple(sorted(early.get(key, set()) - builds))
+    return Release(family, number, ordered[0], ordered, prereleases)
 
 
 def settle_build(release: Release, seen: str) -> Release | None:
@@ -423,7 +430,7 @@ def settle_build(release: Release, seen: str) -> Release | None:
     if len(release.builds) <= 1:
         return release
     if seen in release.builds:
-        return Release(release.family, release.version, seen, release.builds)
+        return Release(release.family, release.version, seen, release.builds, release.prereleases)
     return None
 
 
@@ -471,7 +478,11 @@ def runtime_platform(runtime: dict) -> str:
 
 
 def find_runtime(runtimes: list[dict], platform: str, release: Release) -> dict | None:
-    """An installed runtime of the released version, preferring a released build."""
+    """An installed runtime of the released version, preferring a released build.
+
+    A runtime whose build the snapshot lists as a beta or RC of the version never counts,
+    so a prerelease is never recorded as the release (ADR 0005).
+    """
     matches = []
     for runtime in runtimes:
         number = runtime.get("version")
@@ -480,6 +491,8 @@ def find_runtime(runtimes: list[dict], platform: str, release: Release) -> dict 
         if not isinstance(number, str) or not VERSION_RE.fullmatch(number):
             continue
         if not IDENTIFIER_RE.fullmatch(str(runtime.get("identifier", ""))):
+            continue
+        if runtime.get("buildversion") in release.prereleases:
             continue
         if version_key(number) == version_key(release.version):
             matches.append(runtime)

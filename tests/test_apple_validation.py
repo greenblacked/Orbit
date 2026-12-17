@@ -371,6 +371,47 @@ def test_a_runtime_of_another_platform_or_an_unavailable_one_does_not_count():
     assert av.find_runtime([legacy], "iOS", release) is legacy
 
 
+def test_a_beta_or_rc_of_the_version_is_listed_as_a_prerelease():
+    snapshot = {
+        "releases": [
+            row("iOS", "27.3", "beta", "24C5058a"),
+            row("iOS", "27.3", "rc", "24C65"),
+            row("iOS", "27.3", "release", "24C69"),
+            row("iOS", "27.4", "rc", "24D60"),
+        ]
+    }
+    release = av.released(snapshot, "iOS", None)
+    assert release.build == "24C69"
+    assert release.prereleases == ("24C5058a", "24C65")
+    assert av.settle_build(release, "24C69").prereleases == release.prereleases
+    two = {"releases": [*snapshot["releases"], row("iOS", "27.3", "release", "24C70")]}
+    both = av.released(two, "iOS", None)
+    assert av.settle_build(both, "24C70").prereleases == ("24C5058a", "24C65")
+
+
+def test_a_prerelease_runtime_is_never_run_as_the_release():
+    release = av.Release("iOS", "27.3", "24C69", prereleases=("24C5058a", "24C65"))
+    rc, beta = runtime(build="24C65"), runtime(build="24C5058a")
+    assert av.find_runtime([rc, beta], "iOS", release) is None
+    own = runtime(build="24C64")
+    assert av.find_runtime([rc, own], "iOS", release) is own
+
+
+def test_only_a_prerelease_runtime_on_the_runner_is_untested(tmp_path):
+    snapshot = {
+        "releases": [
+            row("iOS", "27.3", "rc", "24C65"),
+            row("iOS", "27.3", "release", "24C69"),
+        ]
+    }
+    release = av.released(snapshot, "iOS", None)
+    tools = FakeTools([runtime(build="24C65")], after_download=[runtime(build="24C65")])
+    runtime_found, check = av.ensure_runtime(av.Xcode(run=tools), "iOS", release, True, 60)
+    assert runtime_found is None
+    assert check.status == "untested"
+    assert "24C65" in check.detail
+
+
 def test_a_model_the_runtime_does_not_have_is_untested_not_failed(tmp_path):
     tools = FakeTools([runtime(models=["iPhone 18 Pro"])])
     (doc,) = run_platform(tmp_path, "iOS", tools, IPHONE)
