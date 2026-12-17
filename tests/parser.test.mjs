@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { FAMILIES, VENDORS, familyIds } from '../deploy/families.js';
 import {
   MAX_RELEASES_PER_SOURCE,
+  applyNotes,
   isLine,
+  markUnlabelledCandidates,
   mergeReleases,
   mergeReleasesChecked,
   parseDate,
@@ -322,6 +324,49 @@ describe('mergeReleases', () => {
     assert.equal(merged[2].build, 'new');
   });
 
+  const legacyAppleId = 'https://developer.apple.com/news/releases/?id=11132026a';
+  const currentAppleId = 'https://developer.apple.com/news/releases/release-20261113a/';
+  const appleRelease = (id, extra = {}) => r(id, '2026-11-13T18:00:00Z', {
+    vendor: 'apple', source: 'apple-developer-releases', family: 'tvOS',
+    version: '27.2.1', stage: 'release', beta: null, build: '24K157', url: id, ...extra,
+  });
+
+  it('folds Apple RSS permalink aliases with a stable id and the current link', () => {
+    const previous = appleRelease(legacyAppleId, { summary: 'Source summary' });
+    const current = appleRelease(currentAppleId);
+    const expected = [{ ...current, id: legacyAppleId, summary: 'Source summary' }];
+    assert.deepEqual(mergeReleases([previous], [current]), expected);
+    assert.deepEqual(mergeReleases([current], [previous]), expected);
+    assert.deepEqual(mergeReleases(expected, [current]), expected);
+    assert.deepEqual(mergeReleases([], [current]), [current]);
+    const legacyRss = `<rss>${item('tvOS 27.2.1 (24K157)', 'Fri, 13 Nov 2026 18:00 GMT', '11132026a')}</rss>`;
+    const currentRss = legacyRss.replaceAll(legacyAppleId, currentAppleId);
+    assert.equal(mergeReleases(parseFeed(legacyRss), parseFeed(currentRss)).length, 1);
+  });
+
+  it('keeps notes from either Apple permalink, giving the stable ID precedence', () => {
+    const releases = mergeReleases([appleRelease(legacyAppleId)], [appleRelease(currentAppleId)]);
+    const withNotes = (notes) => applyNotes(releases, { schema: 1, notes })[0].summary;
+    assert.equal(withNotes({ [legacyAppleId]: 'Original note' }), 'Original note');
+    assert.equal(withNotes({ [currentAppleId]: 'New link note' }), 'New link note');
+    assert.equal(withNotes({
+      [legacyAppleId]: 'Original note', [currentAppleId]: 'New link note',
+    }), 'Original note');
+  });
+
+  it('does not fold different builds, stages, families, dates, sources or Apple release IDs', () => {
+    const previous = appleRelease(legacyAppleId);
+    for (const extra of [
+      { build: '24K158' }, { version: '27.2.2' }, { stage: 'rc' }, { beta: 2 },
+      { family: 'iOS' }, { date: '2026-11-14T18:00:00Z' }, { source: 'other' },
+      { vendor: 'other' }, { url: 'https://example.com/' },
+    ]) {
+      assert.equal(mergeReleases([previous], [appleRelease(currentAppleId, extra)]).length, 2);
+    }
+    const sibling = appleRelease(currentAppleId.replace('13a/', '13b/'));
+    assert.equal(mergeReleases([previous], [sibling]).length, 2);
+  });
+
   const at = (i) => new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString();
   const many = (source, n, offset = 0) =>
     Array.from({ length: n }, (_, i) => r(`${source}-${i}`, at(offset + i), { source }));
@@ -353,6 +398,48 @@ describe('mergeReleases', () => {
     assert.equal(sorted.length, MAX_RELEASES_PER_SOURCE + 20);
     assert.equal(sorted[0].id, `x-${MAX_RELEASES_PER_SOURCE + 19}`);
     assert.equal(mergeReleasesChecked([], sorted).dropped.x, 20);
+  });
+
+  const apple = (id, date, extra = {}) =>
+    r(id, date, {
+      source: 'apple-developer-releases', vendor: 'apple', family: 'iPadOS', version: '26.7.4',
+      stage: 'release', beta: null, build: '23H226', ...extra,
+    });
+
+  it('marks an Apple release posted again with the same build as its RC', () => {
+    // Apple posted iPadOS 26.7.4 (23H226) on 7 December 2026 as the RC, with no "RC" in the
+    // title, and again on 14 December as the release.
+    const rc = apple('?id=12072026a', '2026-12-07T18:00:00Z');
+    const final = apple('?id=12142026a', '2026-12-14T18:00:00Z');
+    for (const merged of [mergeReleases([rc], [final]), mergeReleases([final, rc], []), sortReleases([rc, final])]) {
+      assert.deepEqual(merged.map((x) => [x.id, x.stage, x.beta]), [
+        ['?id=12142026a', 'release', null],
+        ['?id=12072026a', 'rc', null],
+      ]);
+    }
+    // Until the release is posted, the RC is all there is, and it reads as a release.
+    assert.equal(mergeReleases([rc], [])[0].stage, 'release');
+  });
+
+  it('leaves other repeats alone', () => {
+    const final = apple('b', '2026-12-14T18:00:00Z');
+    const cases = [
+      // Same day: not an RC and its release, so nothing is guessed.
+      [apple('a', '2026-12-14T18:00:00Z'), final],
+      // Another build, version or family.
+      [apple('a', '2026-12-07T18:00:00Z', { build: '23H225' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { version: '26.7.3' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { family: 'iOS' }), final],
+      // Already a beta or an RC.
+      [apple('a', '2026-12-07T18:00:00Z', { stage: 'rc', beta: 2 }), final],
+      // Another source, or no build.
+      [apple('a', '2026-12-07T18:00:00Z', { source: 'other' }), final],
+      [apple('a', '2026-12-07T18:00:00Z', { build: '' }), apple('b', '2026-12-14T18:00:00Z', { build: '' })],
+    ];
+    for (const list of cases) {
+      const before = [...list].sort((x, y) => (x.date < y.date ? 1 : -1));
+      assert.deepEqual(markUnlabelledCandidates(before), before);
+    }
   });
 
   it('reports nothing dropped when every source fits', () => {

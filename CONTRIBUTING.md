@@ -48,6 +48,7 @@ The browser tests need Playwright and a Chromium: `python -m pip install --requi
 - Sign-off (the Developer Certificate of Origin) is not required. By contributing you agree that your work is released under the [MIT licence](LICENSE).
 - Commits carry your name and nobody else's: no tool attribution, no generated-by footers.
 - The `attribution` check scans pull request titles, descriptions and commit messages. It ignores review comments and skips the description on Dependabot updates.
+- A release is checked too: **Cut release** refuses to tag, and **Release** refuses to publish, while a commit since the previous release or the generated release notes name a tool.
 - For same-repository changes into `dev` or `main`, the write job runs `scripts/check_attribution.py` from the target commit. It removes recognized credit lines and checks for concurrent edits before saving. The one exception is the promotion from `dev` that first brings the script to `main`: it reads the script from `dev`'s tip, which only holds merged pull requests. Forks and other branches without that script get read-only validation.
 - Edit the title or description to clear a finding. The workflow never rewrites history. To reword your own feature commit, use `git rebase -i` on the appropriate range and `git push --force-with-lease` after checking the remote tip.
 

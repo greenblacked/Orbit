@@ -10,7 +10,7 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { FAMILIES } from '../deploy/families.js';
-import { MAX_RELEASES_PER_SOURCE, SUMMARY_MAX, cleanSummary } from '../deploy/releases.js';
+import { MAX_RELEASES_PER_SOURCE, SUMMARY_MAX, cleanSummary, mergeReleases } from '../deploy/releases.js';
 import { SOURCES } from '../deploy/sources/index.js';
 import {
   DEFAULT_ACCEPT,
@@ -21,6 +21,11 @@ import {
 
 const script = fileURLToPath(new URL('../deploy/snapshot_releases.mjs', import.meta.url));
 const snapshotFile = fileURLToPath(new URL('../src/data/releases.json', import.meta.url));
+
+it('ships a release snapshot without Apple permalink aliases', () => {
+  const { releases } = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+  assert.equal(mergeReleases([], releases).length, releases.length);
+});
 
 describe('deploy/snapshot_releases.mjs', () => {
   it('parses', () => {
@@ -209,6 +214,17 @@ describe('src/data/releases.json', () => {
     assert.equal(new Set(payload.releases.map((r) => r.id)).size, payload.releases.length);
     for (let i = 1; i < payload.releases.length; i += 1) {
       assert.ok(payload.releases[i - 1].date >= payload.releases[i].date, `${i} is out of order`);
+    }
+  });
+
+  it('lists each Apple build as a release once', () => {
+    // An unlabelled Apple RC shares its build with the release (markUnlabelledCandidates).
+    const seen = new Map();
+    for (const r of payload.releases) {
+      if (r.vendor !== 'apple' || r.stage !== 'release') continue;
+      const key = `${r.family} ${r.version} (${r.build})`;
+      assert.ok(!seen.has(key), `${key} is a release twice: ${seen.get(key)} and ${r.id}`);
+      seen.set(key, r.id);
     }
   });
 
