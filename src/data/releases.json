@@ -1,9 +1,39 @@
 {
   "source": "apple-developer-releases,mikrotik-routeros,android-build-numbers,microsoft-windows-release-health,valve-steam-news",
-  "fetchedAt": "2026-12-16T06:50:50Z",
+  "fetchedAt": "2026-12-18T06:51:04Z",
   "stale": false,
   "snapshot": true,
   "releases": [
+    {
+      "id": "https://store.steampowered.com/news/app/1675200#steamos-3.10.3-preview",
+      "vendor": "valve",
+      "family": "SteamOS",
+      "version": "3.10.3",
+      "major": 3,
+      "stage": "beta",
+      "beta": null,
+      "build": "",
+      "title": "SteamOS 3.10.3 Preview",
+      "date": "2026-12-18T01:14:15Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734590",
+      "source": "valve-steam-news",
+      "line": "3.10"
+    },
+    {
+      "id": "https://store.steampowered.com/news/app/1675200#steamos-3.9.10-beta",
+      "vendor": "valve",
+      "family": "SteamOS",
+      "version": "3.9.10",
+      "major": 3,
+      "stage": "beta",
+      "beta": null,
+      "build": "",
+      "title": "SteamOS 3.9.10 Beta",
+      "date": "2026-12-18T00:27:35Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734441",
+      "source": "valve-steam-news",
+      "line": "3.9"
+    },
     {
       "id": "https://developer.apple.com/news/releases/?id=12152026a",
       "vendor": "apple",
