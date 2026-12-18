@@ -10,7 +10,7 @@
 // (the others still write); a payload over the byte cap is not written at all. The note cap holds
 // Apple's pages (at most MAX_PAGES) and an Android bulletin for every month back to the oldest
 // patch level (at most 200), because Compare needs the months between two builds.
-export const MAX_PAGES = 40;
+export const MAX_PAGES = 64;
 export const MAX_NOTES = 400;
 export const MAX_CVES_PER_NOTE = 500;
 export const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;

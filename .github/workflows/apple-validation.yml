@@ -1,0 +1,87 @@
+---
+# Why this exists: an Apple update should be checked before it is installed on a device, and
+# the check should run here, not by hand. A GitHub macOS runner has Xcode and its Simulator,
+# so this runs scripts/apple_validation.py there: for each device in
+# scripts/apple_validation_targets.json it installs the Simulator runtime of the released
+# version, boots a simulator of that model and checks that the system starts, reports the
+# released build, opens Settings and leaves no crash report.
+#
+# A simulator is not the device. Installing the update, Face ID, cellular, Bluetooth, Apple
+# Pay, an iCloud account and the battery cannot be tested on a runner, so every result marks
+# the physical device as untested and is at best "warn". docs/apple-validation.md has the
+# details.
+#
+# It commits nothing and holds no secret or token: the job can read the repository and
+# nothing else. The result files, the screenshots and the summary are kept as an artifact; a
+# result reaches results/ only through a pull request. Same pinned actions as ci.yml.
+name: Apple validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version to validate, such as 27.3. Empty takes the newest public release of each family in the snapshot.
+        required: false
+        type: string
+        default: ''
+      developer_dir:
+        description: Xcode to use, such as /Applications/Xcode_27.3.app/Contents/Developer. Empty keeps the runner's default.
+        required: false
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - scripts/apple_validation.py
+      - scripts/apple_validation_targets.json
+      - .github/workflows/apple-validation.yml
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate ${{ matrix.platform }}
+    # A fork's pull request could swap the script for arbitrary code: run it from this repository only.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # The Xcode 27 image: macOS 27 on Apple silicon. An older image cannot run a 27 runtime.
+    runs-on: xcode-27
+    # A missing runtime is a download of several gigabytes before the first simulator boots.
+    # The script's own limits (40 minutes for the download, 10 for each of six boots) add up
+    # to less than this, and each result is saved as soon as it is complete.
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per platform, so each downloads at most one runtime. iOS covers iPadOS.
+        platform: [iOS, watchOS, tvOS, macOS]
+    env:
+      ORBIT_PLATFORM: ${{ matrix.platform }}
+      ORBIT_VERSION: ${{ inputs.version }}
+      ORBIT_DEVELOPER_DIR: ${{ inputs.developer_dir }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Validate in the Simulator
+        run: >-
+          python -I scripts/apple_validation.py
+          --platform "$ORBIT_PLATFORM"
+          --version "$ORBIT_VERSION"
+          --developer-dir "$ORBIT_DEVELOPER_DIR"
+          --out out
+      - name: Keep the results, the screenshots and the summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: apple-validation-${{ matrix.platform }}
+          path: out
+          if-no-files-found: warn
+          retention-days: 14

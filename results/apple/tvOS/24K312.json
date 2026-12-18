@@ -1,0 +1,26 @@
+{
+  "vendor": "apple",
+  "family": "tvOS",
+  "build": "24K312",
+  "version": "27.3",
+  "stage": "release",
+  "status": "warn",
+  "checks": [
+    { "name": "Update installs and Apple TV restarts to the Home Screen", "status": "untested" },
+    { "name": "4K HDR picture and audio output", "status": "untested" },
+    { "name": "Streaming apps play and stay signed in", "status": "untested" },
+    { "name": "AirPlay and the Siri Remote", "status": "untested" },
+    { "name": "Home hub: accessories respond in the Home app", "status": "untested" },
+    { "name": "Stable over the first 24 hours", "status": "untested" },
+    { "name": "Simulator runtime for the released version is installed on the GitHub runner", "status": "pass", "detail": "tvOS 27.3, build 24K310" },
+    { "name": "Apple TV 4K: Simulator of this model is created on the runtime", "status": "pass", "detail": "Apple TV 4K (2nd generation)" },
+    { "name": "Apple TV 4K: System boots and finishes startup", "status": "pass" },
+    { "name": "Apple TV 4K: Running system reports the released build", "status": "warn", "detail": "The simulator runtime is build 24K310, from the runtime's listing; the released build is 24K312. Apple can ship a simulator runtime under its own build." },
+    { "name": "Apple TV 4K: Settings opens", "status": "pass" },
+    { "name": "Apple TV 4K: Screenshot of the running system is captured", "status": "pass" },
+    { "name": "Apple TV 4K: No simulator crash reports during the run", "status": "pass" },
+    { "name": "Apple TV 4K: Physical device: installing the update, Face ID or Touch ID, cellular, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "Simulator evidence only; not validated on the physical device" }
+  ],
+  "testedAt": "2026-12-16T15:39:14Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), Simulator); manual checklist on Apple TV 4K, not run yet"
+}

@@ -1,0 +1,26 @@
+{
+  "vendor": "apple",
+  "family": "watchOS",
+  "build": "24S310",
+  "version": "27.3",
+  "stage": "release",
+  "status": "warn",
+  "checks": [
+    { "name": "Update installs and the watch restarts paired to its iPhone", "status": "untested" },
+    { "name": "Passcode and wrist unlock", "status": "untested" },
+    { "name": "Notifications, calls and cellular", "status": "untested" },
+    { "name": "Workout tracking with GPS and heart rate", "status": "untested" },
+    { "name": "Apple Pay", "status": "untested" },
+    { "name": "Battery over the first 24 hours", "status": "untested" },
+    { "name": "Simulator runtime for the released version is installed on the GitHub runner", "status": "pass", "detail": "watchOS 27.3, build 24S308" },
+    { "name": "Apple Watch Ultra 2: Simulator of this model is created on the runtime", "status": "pass", "detail": "Apple Watch Ultra 2 (49mm)" },
+    { "name": "Apple Watch Ultra 2: System boots and finishes startup", "status": "pass" },
+    { "name": "Apple Watch Ultra 2: Running system reports the released build", "status": "warn", "detail": "The simulator runtime is build 24S308, reported by the running system; the released build is 24S310. Apple can ship a simulator runtime under its own build." },
+    { "name": "Apple Watch Ultra 2: Settings opens", "status": "pass" },
+    { "name": "Apple Watch Ultra 2: Screenshot of the running system is captured", "status": "pass" },
+    { "name": "Apple Watch Ultra 2: No simulator crash reports during the run", "status": "pass" },
+    { "name": "Apple Watch Ultra 2: Physical device: installing the update, Face ID or Touch ID, cellular, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "Simulator evidence only; not validated on the physical device" }
+  ],
+  "testedAt": "2026-12-16T15:38:25Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), Simulator); manual checklist on Apple Watch Ultra 2, not run yet"
+}

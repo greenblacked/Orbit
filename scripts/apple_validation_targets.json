@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "targets": [
+    { "family": "iOS", "device": "iPhone 16e", "simulator": ["iPhone 16e"] },
+    { "family": "iOS", "device": "iPhone 15 Pro Max", "simulator": ["iPhone 15 Pro Max"] },
+    { "family": "iOS", "device": "iPhone 14 Pro Max", "simulator": ["iPhone 14 Pro Max"] },
+    { "family": "iPadOS", "device": "iPad (9th generation)", "simulator": ["iPad (9th generation)"] },
+    { "family": "iPadOS", "device": "iPad mini (A17 Pro)", "simulator": ["iPad mini (A17 Pro)"] },
+    {
+      "family": "iPadOS",
+      "device": "iPad Pro 12.9-inch (6th generation)",
+      "simulator": ["iPad Pro (12.9-inch) (6th generation)", "iPad Pro 12.9-inch (6th generation)"]
+    },
+    { "family": "watchOS", "device": "Apple Watch Ultra 2", "simulator": ["Apple Watch Ultra 2 (49mm)"] },
+    {
+      "family": "tvOS",
+      "device": "Apple TV 4K",
+      "simulator": ["Apple TV 4K (2nd generation)", "Apple TV 4K (3rd generation)"]
+    },
+    { "family": "macOS", "device": "MacBook Air (M1)" },
+    { "family": "macOS", "device": "MacBook Pro (M4 Pro)" }
+  ]
+}

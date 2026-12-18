@@ -115,6 +115,35 @@ export function withSummary(release, value) {
   return summary ? { ...release, summary } : release;
 }
 
+const APPLE_LEGACY_RELEASE_ID =
+  /^https:\/\/developer\.apple\.com\/news\/releases\/\?id=(\d{2})(\d{2})(\d{4})([a-z]+)$/;
+
+function applePathAlias(release) {
+  if (release?.vendor !== 'apple' || release.source !== 'apple-developer-releases') return null;
+  const match = APPLE_LEGACY_RELEASE_ID.exec(release.id);
+  if (!match) return null;
+  const [, month, day, year, suffix] = match;
+  return `https://developer.apple.com/news/releases/release-${year}${month}${day}${suffix}/`;
+}
+
+// Fold the two official permalink forms, not releases that merely share a build or date.
+// Keep the historic ID for saved references and use the current URL for navigation.
+function foldAppleAliases(releases) {
+  const byId = new Map(releases.map((release) => [release.id, release]));
+  for (const legacy of releases) {
+    const alias = applePathAlias(legacy);
+    const current = alias && byId.get(alias);
+    if (!current || current.url !== alias) continue;
+    if (!['vendor', 'source', 'family', 'version', 'stage', 'beta', 'build', 'date']
+      .every((key) => legacy[key] === current[key])) continue;
+    const merged = { ...current, id: legacy.id };
+    if (merged.summary === undefined && legacy.summary !== undefined) merged.summary = legacy.summary;
+    byId.set(legacy.id, merged);
+    byId.delete(alias);
+  }
+  return [...byId.values()];
+}
+
 /**
  * The owner's notes (src/data/notes.json) laid over a release list: a note for a release id
  * replaces the release's own summary. Other releases are returned as they are. `payload` is
@@ -125,9 +154,13 @@ export function applyNotes(releases, payload) {
   if (!Array.isArray(releases) || !notes || typeof notes !== 'object' || Array.isArray(notes)) {
     return releases;
   }
-  return releases.map((release) =>
-    release && Object.hasOwn(notes, release.id) ? withSummary(release, notes[release.id]) : release,
-  );
+  return releases.map((release) => {
+    if (release && Object.hasOwn(notes, release.id)) return withSummary(release, notes[release.id]);
+    const alias = applePathAlias(release);
+    return alias && release.url === alias && Object.hasOwn(notes, alias)
+      ? withSummary(release, notes[alias])
+      : release;
+  });
 }
 
 const ZONES = {
@@ -233,7 +266,33 @@ function union(a, b) {
       }
     }
   }
-  return [...byId.values()].sort(byNewest);
+  return markUnlabelledCandidates([...byId.values()].sort(byNewest));
+}
+
+const APPLE_SOURCE = 'apple-developer-releases';
+
+/**
+ * The list with Apple's unlabelled release candidates marked as `rc`. Apple can post a release
+ * candidate under the bare version and build, with no "RC" in its title, and then post the
+ * final release with the same build days later (iPadOS 26.7.4 (23H226) on 7 and 14 December
+ * 2026). Read alone, the first post looks like a release, so the build would be listed twice.
+ * When two or more `release` rows of the Apple feed share family, version and build, every one
+ * dated before the newest is that release's candidate: its stage becomes `rc` (beta stays
+ * null, as for a bare "RC"). Rows of one date are left alone, and no other source is touched.
+ * Expects the list newest first.
+ */
+export function markUnlabelledCandidates(list) {
+  const newest = new Map();
+  for (const release of list) {
+    if (release.source !== APPLE_SOURCE || release.stage !== 'release' || !release.build) continue;
+    const key = `${release.family}\u0000${release.version}\u0000${release.build}`;
+    if (!newest.has(key)) newest.set(key, release.date);
+  }
+  return list.map((release) => {
+    if (release.source !== APPLE_SOURCE || release.stage !== 'release' || !release.build) return release;
+    const date = newest.get(`${release.family}\u0000${release.version}\u0000${release.build}`);
+    return date && release.date < date ? { ...release, stage: 'rc', beta: null } : release;
+  });
 }
 
 /** Union of releases by id (later entries win), newest first, with no cap. For adapters. */
@@ -250,7 +309,7 @@ export function mergeReleasesChecked(a, b) {
   const kept = new Map();
   const dropped = {};
   const releases = [];
-  for (const release of union(a, b)) {
+  for (const release of foldAppleAliases(union(a, b))) {
     const key = typeof release.source === 'string' ? release.source : '';
     const count = kept.get(key) ?? 0;
     if (count < MAX_RELEASES_PER_SOURCE) {

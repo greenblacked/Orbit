@@ -63,6 +63,30 @@ test('reject mismatched, failed, skipped or untrusted evidence', () => {
   assert.equal(validateEvidence(evidence, '7.25.2', run, []), false);
 });
 
+test('accept reviewed CHR evidence when only opening the bump PR failed', () => {
+  const failedRun = { ...run, conclusion: 'failure' };
+  const failedJob = { ...jobs[0], conclusion: 'failure', steps: [
+    ...jobs[0].steps,
+    { name: 'Record a failed release-candidate test', conclusion: 'skipped' },
+    { name: 'Bump version and documentation', conclusion: 'success' },
+    { name: 'Commit bump branch', conclusion: 'success' },
+    { name: 'Open bump pull request', conclusion: 'failure' },
+  ] };
+  assert.equal(validateEvidence(evidence, '7.25.2', failedRun, [failedJob]), true);
+  for (const [name, conclusion] of [
+    ['Test candidate on RouterOS CHR', 'failure'],
+    ['Bump version and documentation', 'skipped'],
+    ['Commit bump branch', 'failure'],
+    ['Open bump pull request', 'skipped'],
+    ['Record a failed release-candidate test', 'failure'],
+  ]) {
+    const steps = failedJob.steps.map((step) => step.name === name ? { ...step, conclusion } : step);
+    assert.equal(validateEvidence(evidence, '7.25.2', failedRun, [{ ...failedJob, steps }]), false);
+  }
+  assert.equal(validateEvidence(evidence, '7.25.2', { ...failedRun, conclusion: 'cancelled' },
+    [failedJob]), false);
+});
+
 test('reject unexpected fields, non-string identifiers and unbounded counts', () => {
   for (const patch of [
     { arbitrary: 'unexpected' },

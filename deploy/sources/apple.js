@@ -9,7 +9,7 @@ import { field, isHttpsOn, parseDate, rssItems, sortReleases } from '../releases
 
 export const ID = 'apple-developer-releases';
 export const VENDOR = 'apple';
-export const FEED_URL = 'https://developer.apple.com/news/releases/rss/releases.rss';
+export const FEED_URL = 'https://developer.apple.com/news/releases/rss/';
 export const FAMILIES = familyIds(VENDOR);
 
 const TITLE_RE = new RegExp(
@@ -36,6 +36,21 @@ export function parseTitle(title) {
   };
 }
 
+// The feed's links moved from `/news/releases/?id=MMDDYYYYx` to `/news/releases/release-YYYYMMDDx/`.
+// The stored releases, and the security notes keyed by release id, use the old form, so a new
+// link maps back to it. Without this, a release still in the feed from before the move is
+// stored twice. `url` keeps the link exactly as the feed gives it.
+const RELEASE_PATH_RE =
+  /^https:\/\/developer\.apple\.com\/news\/releases\/release-(\d{4})(\d{2})(\d{2})([a-z]*)\/?$/;
+
+/** The stable id of an Apple release link: the `?id=MMDDYYYYx` form, whichever form is given. */
+export function canonicalId(value) {
+  const m = RELEASE_PATH_RE.exec(String(value ?? ''));
+  if (!m) return value;
+  const [, year, month, day, suffix] = m;
+  return `https://developer.apple.com/news/releases/?id=${month}${day}${year}${suffix}`;
+}
+
 /** Releases of the Apple families in an RSS document, newest first. */
 export function parseFeed(xmlText) {
   const releases = [];
@@ -44,7 +59,7 @@ export function parseFeed(xmlText) {
     const parsed = parseTitle(title);
     if (!parsed) continue;
     const link = field(item, 'link');
-    const id = field(item, 'guid') || link;
+    const id = canonicalId(field(item, 'guid') || link);
     const date = parseDate(field(item, 'pubDate'));
     if (!id || !date || !isHttpsOn(link, 'developer.apple.com')) continue;
     releases.push({ id, ...parsed, title, date, url: link, source: ID });

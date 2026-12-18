@@ -1,0 +1,29 @@
+{
+  "vendor": "apple",
+  "family": "iPadOS",
+  "build": "24C69",
+  "version": "27.3",
+  "stage": "release",
+  "status": "warn",
+  "checks": [
+    { "name": "Update installs and the iPad restarts to the Lock Screen", "status": "untested" },
+    { "name": "Face ID and passcode unlock", "status": "untested" },
+    { "name": "Wi-Fi, Bluetooth accessories and AirDrop", "status": "untested" },
+    { "name": "iCloud sync and a fresh backup", "status": "untested" },
+    { "name": "Apple Pencil and keyboard input", "status": "untested" },
+    { "name": "External display and USB-C accessories", "status": "untested" },
+    { "name": "Everyday apps open and stay signed in", "status": "untested" },
+    { "name": "Battery and heat over the first 24 hours", "status": "untested" },
+    { "name": "Simulator runtime for the released version is installed on the GitHub runner", "status": "pass", "detail": "iOS 27.3, build 24C64" },
+    { "name": "Simulator of this model is created on the runtime", "status": "pass", "detail": "iPad Pro (12.9-inch) (6th generation)" },
+    { "name": "System boots and finishes startup", "status": "pass" },
+    { "name": "Running system reports the released build", "status": "warn", "detail": "The simulator runtime is build 24C64, from the runtime's listing; the released build is 24C69. Apple can ship a simulator runtime under its own build." },
+    { "name": "Settings opens", "status": "pass" },
+    { "name": "Screenshot of the running system is captured", "status": "pass" },
+    { "name": "No simulator crash reports during the run", "status": "warn", "detail": "5 crash report(s) on the runner: biomed-2026-12-16-160628.000.ips, contactsd-2026-12-16-160627.000.ips, dasd-2026-12-16-160628.ips, diagnosticextensionsd-2026-12-16-160628.0002.ips, ind-2026-12-16-160627.ips" },
+    { "name": "Physical device: installing the update, Face ID or Touch ID, cellular, Wi-Fi, Bluetooth, Apple Pay, iCloud account, battery and heat", "status": "untested", "detail": "Simulator evidence only; not validated on the physical device" }
+  ],
+  "testedAt": "2026-12-16T15:39:15Z",
+  "runner": "GitHub Actions Orbit run 49835270234 attempt 1 (Xcode 27.1 (27A9275), iPad Pro (12.9-inch) (6th generation) simulator); manual checklist on the device, not run yet",
+  "device": "iPad Pro 12.9-inch (6th generation)"
+}

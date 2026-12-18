@@ -118,6 +118,40 @@ jobs:
             exit 1
           fi
 
+      - name: Check the release for tooling attribution
+        # Production ships the commits since the previous release and publishes the notes
+        # GitHub generates from their pull requests, so both are checked here, before the
+        # tag exists: a refusal leaves nothing behind and the same version can be cut
+        # again once the cause is fixed. Release runs the same check for a tag pushed by
+        # hand. The notes are titles and names other people chose, so they go to a file
+        # and are never printed.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -Eeuo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          log="$RUNNER_TEMP/release-commits.log"
+          gh api --method POST "repos/$GH_REPO/releases/generate-notes" \
+            -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" --jq .body >"$notes"
+          # The range starts at the newest published release below this commit, not at
+          # the newest tag: a tag pushed by hand that this check refused has no release,
+          # so its commits are still checked by the next one.
+          match=()
+          while IFS= read -r released; do
+            if [[ "$released" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              match+=(--match "$released")
+            fi
+          done < <(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq '.[] | select(.draft | not) | .tag_name')
+          range="$GITHUB_SHA"
+          if [ "${#match[@]}" -gt 0 ] && previous=$(git describe --tags --abbrev=0 \
+              "${match[@]}" --exclude "v$VERSION" "$GITHUB_SHA" 2>/dev/null); then
+            range="$previous..$GITHUB_SHA"
+          fi
+          git log --format='%H%x1f%B%x1e' "$range" >"$log"
+          python3 "$GITHUB_WORKSPACE/scripts/check_attribution.py" release --notes "$notes" --log "$log"
+
       - name: Create the annotated tag object
         # The tagger is whoever dispatched the run.
         env:
