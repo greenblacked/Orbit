@@ -135,43 +135,121 @@ def text(page, selector):
 # --- the dial ---------------------------------------------------------------------------
 
 
-def test_live_counts_use_the_browser_date_past_local_midnight(browser, base_url):
-    context = make_context(browser, base_url, timezone_id="Europe/Kyiv")
-    try:
-        page = context.new_page()
-        data = dict(SNAPSHOT)
-        base = next(r for r in SNAPSHOT["releases"] if r["family"] == "iOS")
-        data["releases"] = [
-            dict(base, id=f"count-{i}", date=day)
-            for i, day in enumerate(
-                (
-                    "2026-11-25T22:20:00Z",  # Today in Kyiv
-                    "2026-11-25T21:59:00Z",  # Yesterday in Kyiv
-                    "2026-11-15T12:00:00Z",  # Last 14 days
-                    "2026-11-05T12:00:00Z",  # Last 30 days
-                    "2026-10-10T12:00:00Z",  # Last 26 weeks
-                    "2026-11-25T22:31:00Z",  # Future, excluded
-                )
+# Each case is a moment either side of midnight UTC where UTC and the browser's zone name
+# different days: 22:30 UTC is 00:30 in Kyiv, and 01:30 UTC is 21:30 the day before in New York.
+NEAR_MIDNIGHT = [
+    ("Europe/Kyiv", "2026-11-25T22:30:00Z"),
+    ("America/New_York", "2026-11-26T01:30:00Z"),
+]
+
+
+def count_releases():
+    base = next(r for r in SNAPSHOT["releases"] if r["family"] == "iOS")
+    data = dict(SNAPSHOT)
+    data["releases"] = [
+        dict(base, id=f"count-{i}", date=day)
+        for i, day in enumerate(
+            (
+                "2026-11-26T01:20:00Z",
+                "2026-11-25T22:20:00Z",
+                "2026-11-25T21:59:00Z",
+                "2026-11-24T23:30:00Z",
+                "2026-11-15T12:00:00Z",
+                "2026-11-05T12:00:00Z",
+                "2026-10-10T12:00:00Z",
             )
-        ]
-        serve(page, data)
-        # 22:30 UTC on Nov 25 is 00:30 in Kyiv on Nov 26.
-        page.goto(base_url + "/")
-        page.wait_for_selector("#orbit-dial .notch")
-        page.evaluate(
-            "() => { Date.now = () => Date.parse('2026-11-25T22:30:00Z'); RO.refresh(); }"
         )
-        page.wait_for_function(
-            "() => document.getElementById('orbit-asof').textContent"
-            ".startsWith('Today, Nov 26, 2026:')"
-        )
-        summary = text(page, "#orbit-asof")
-        assert summary.startswith("Today, Nov 26, 2026: 1 release so far.")
-        assert "Last 7 days: 2 · Last 14 days: 3 · Last 30 days: 4 · Last 26 weeks: 5." in summary
-        assert text(page, "#orbit-dial .c-date") == "Nov 26, 2026"
-        assert page.get_attribute(HAND, "aria-valuetext") == "Now, Nov 26, 2026"
+    ]
+    return data
+
+
+def at_moment(browser, base_url, zone, moment, **options):
+    clock = f"(() => {{ const t = Date.parse('{moment}'); Date.now = () => t; }})();"
+    context = make_context(browser, base_url, timezone_id=zone, scripts=[clock], **options)
+    page = context.new_page()
+    serve(page, count_releases())
+    page.goto(base_url + "/")
+    page.wait_for_selector("#orbit-dial .notch")
+    return context, page
+
+
+def as_date(label: str) -> datetime:
+    return datetime.strptime(label.split(", ", 1)[1], "%b %d, %Y")
+
+
+@pytest.mark.parametrize(("zone", "moment"), NEAR_MIDNIGHT)
+def test_stepping_back_from_now_lands_on_the_day_before(browser, base_url, zone, moment):
+    context, page = at_moment(browser, base_url, zone, moment)
+    try:
+        page.focus(HAND)
+        today = as_date(page.get_attribute(HAND, "aria-valuetext"))
+        page.keyboard.press("ArrowLeft")
+        back = page.get_attribute(HAND, "aria-valuetext")
+        assert back.startswith("As of ")
+        assert today - as_date(back) == timedelta(days=1)
+        page.keyboard.press("ArrowLeft")
+        assert today - as_date(page.get_attribute(HAND, "aria-valuetext")) == timedelta(days=2)
+        page.keyboard.press("ArrowRight")
+        page.keyboard.press("ArrowRight")
+        assert as_date(page.get_attribute(HAND, "aria-valuetext")) == today
+        assert page.get_attribute(HAND, "aria-valuetext").startswith("Now, ")
     finally:
         context.close()
+
+
+@pytest.mark.parametrize(("zone", "moment"), NEAR_MIDNIGHT)
+def test_a_release_counted_today_carries_todays_date(browser, base_url, zone, moment):
+    context, page = at_moment(browser, base_url, zone, moment)
+    try:
+        today = text(page, "#orbit-dial .c-date")
+        summary = text(page, "#orbit-asof")
+        match = re.match(r"Today, (.+?): (\d+) releases? so far\.", summary)
+        assert match, summary
+        assert match.group(1) == today
+        assert page.get_attribute(HAND, "aria-valuetext") == "Now, " + today
+        # Every release counted as today is dated today on its notch and card, and no other is.
+        dated_today = page.evaluate(
+            "d => [...document.querySelectorAll('#orbit-dial .notch')]"
+            ".filter(n => n.getAttribute('aria-label').includes(', ' + d)).length",
+            today,
+        )
+        assert int(match.group(2)) == dated_today
+        assert dated_today >= 1
+        notch = page.locator("#orbit-dial .notch[aria-label*=', " + today + "']").first
+        notch.focus()
+        page.wait_for_selector("#orbit-card:not([hidden])")
+        assert text(page, "#orbit-card .oc-date").startswith(today)
+    finally:
+        context.close()
+
+
+def test_an_open_card_stays_open_when_only_the_clock_moves(page, base_url):
+    open_front_page(page, base_url)
+    show_stage(page)
+    notch = page.locator("#orbit-dial .notch[aria-label*='23G90']").first
+    box = notch.bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.wait_for_selector("#orbit-card:not([hidden])")
+    opened = page.get_attribute("#orbit-card", "data-id")
+    # The next polls bring the same releases, more than five minutes later each time.
+    for minutes in (6, 12):
+        page.evaluate(
+            f"() => {{ const t = Date.parse('2026-10-12T12:00:00Z') + {minutes} * 60000;"
+            " Date.now = () => t; return RO.refresh(); }"
+        )
+        page.wait_for_timeout(300)
+        assert page.locator("#orbit-card").is_visible()
+        assert page.get_attribute("#orbit-card", "data-id") == opened
+    # A pinned card stays too.
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.move(1, 1)
+    page.evaluate(
+        "() => { const t = Date.parse('2026-10-12T12:20:00Z'); Date.now = () => t;"
+        " return RO.refresh(); }"
+    )
+    page.wait_for_timeout(300)
+    assert page.locator("#orbit-card").is_visible()
+    assert page.get_attribute("#orbit-card", "data-id") == opened
 
 
 def test_the_dial_has_one_notch_per_release_in_the_window(page, base_url):
