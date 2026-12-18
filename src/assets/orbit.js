@@ -30,7 +30,7 @@
   var judged = false;                              // some release has a validation verdict
   var WEEKS = 26;                                  // the dial's window, whatever the data spans
   var weeks = WEEKS, now = 0, start = 0, span = 0;
-  var notches = [], signature = "", pinned = "", hideTimer = 0;
+  var notches = [], signature = "", releasesSeen = "", pinned = "", hideTimer = 0;
   var ui = {};
   var centres = null;                              // notch centres in stage space, read once per layout
 
@@ -234,8 +234,9 @@
     var t = asOf === null ? now : asOf;
     ui.hand.setAttribute("transform", "rotate(" + r2(angle(t)) + ")");
     ui.hand.setAttribute("aria-valuenow", String(Math.round((t - start) / DAY)));
-    // Now is a local calendar label. Time-machine days and release dates are UTC.
-    var date = asOf === null ? new Date(now).toLocaleDateString("en-US", { dateStyle: "medium" }) : RO.day(t);
+    // One calendar for the whole page: the UTC day RO.day prints on every release, so the hub,
+    // the time machine's steps and the today count name the same day as the notches and cards.
+    var date = RO.day(t);
     ui.hand.setAttribute("aria-valuetext", (asOf === null ? "Now, " : "As of ") + date);
     ui.date.textContent = date;
     ui.note.textContent = asOf === null ? "NOW" : "TIME MACHINE";
@@ -248,12 +249,10 @@
     var out = document.getElementById("orbit-asof");
     var plural = function (n) { return n + (n === 1 ? " release" : " releases"); };
     if (asOf === null) {
-      var midnight = new Date(now);
-      midnight.setHours(0, 0, 0, 0);
       var since = function (from) {
         return notches.filter(function (g) { return g.rel.t >= from; }).length;
       };
-      out.textContent = "Today, " + date + ": " + plural(since(midnight.getTime())) + " so far. " +
+      out.textContent = "Today, " + date + ": " + plural(since(Math.floor(now / DAY) * DAY)) + " so far. " +
         "Last 7 days: " + since(now - 7 * DAY) + " · Last 14 days: " + since(now - 14 * DAY) +
         " · Last 30 days: " + since(now - 30 * DAY) + " · Last " + weeks + " weeks: " + notches.length + ".";
     } else {
@@ -546,15 +545,22 @@
     }
     var helpNow = document.getElementById("orbit-help");
     if (helpNow) helpNow.hidden = false;
-    var currentTime = Date.now();
-    var next = data.releases.map(function (r) { return r.id + r.t + r.status; }).join("|") + "|" +
-      new Date(currentTime).toDateString() + "|" + Math.floor(currentTime / (5 * 60000));
+    // The dial follows the data and the clock: the window and the counts move every five minutes.
+    var held = data.releases.map(function (r) { return r.id + r.t + r.status; }).join("|");
+    var next = held + "|" + Math.floor(Date.now() / (5 * 60000));
     if (next === signature || stage.contains(document.activeElement)) return;
+    // When only the clock moved, an open card stays open on its notch.
+    var keep = held === releasesSeen && !card.hidden ? card.getAttribute("data-id") : "";
     signature = next;
+    releasesSeen = held;
     all = data.releases;
     // With no published result, no verdict is shown: "untested" on every notch says nothing.
     judged = all.some(function (r) { return r.status !== "untested"; });
-    hide(true);
+    if (!keep) hide(true);
     build();
+    if (!keep) return;
+    var still = notches.filter(function (g) { return g.rel.id === keep; })[0];
+    if (still) place(still);
+    else hide(true);
   });
 })();
