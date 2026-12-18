@@ -174,7 +174,7 @@ def at_moment(browser, base_url, zone, moment, **options):
 
 
 def as_date(label: str) -> datetime:
-    return datetime.strptime(label.split(", ", 1)[1], "%b %d, %Y")
+    return datetime.strptime(re.sub(r"^(Now, |As of )", "", label), "%b %d, %Y")
 
 
 @pytest.mark.parametrize(("zone", "moment"), NEAR_MIDNIGHT)
