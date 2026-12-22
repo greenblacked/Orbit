@@ -155,20 +155,35 @@ jobs:
           }
           ref="refs/heads/$branch"
           [[ "$(remote_sha refs/heads/dev)" == "$BASE_SHA" ]]
+          bot_email='41898282+github-actions[bot]@users.noreply.github.com'
           tip=$(remote_sha "$ref")
+          stale=''
           if [[ -n "$tip" ]]; then
             # Inspect objects without checking out or executing anything from the remote branch.
             remote_git fetch --no-tags --depth=2 origin "$ref"
             [[ "$(git rev-parse FETCH_HEAD)" == "$tip" ]]
-            [[ "$(git rev-list --parents -n 1 "$tip")" == "$tip $BASE_SHA" ]]
-            node deploy/verify_snapshot_candidate.mjs "$(git write-tree)" "$tip" "${paths[@]}"
-          else
+            if [[ "$(git rev-list --parents -n 1 "$tip")" == "$tip $BASE_SHA" ]]; then
+              node deploy/verify_snapshot_candidate.mjs "$(git write-tree)" "$tip" "${paths[@]}"
+            else
+              # A candidate this bot pushed on an older dev that never became a pull request
+              # (no PR was seen above). Rebuild it on this dev; anything else is refused.
+              [[ "$(git log -1 --format=%ae "$tip")" == "$bot_email" ]]
+              echo "::notice::Rebuilding $branch on the current dev; its last commit was $tip."
+              stale=$tip
+              tip=''
+            fi
+          fi
+          if [[ -z "$tip" ]]; then
             git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git config user.email "$bot_email"
             git commit -m 'Refresh release and security snapshots'
             tip=$(git rev-parse HEAD)
             [[ "$(remote_sha refs/heads/dev)" == "$BASE_SHA" ]]
-            remote_git push origin "HEAD:$ref"
+            if [[ -n "$stale" ]]; then
+              remote_git push --force-with-lease="$ref:$stale" origin "HEAD:$ref"
+            else
+              remote_git push origin "HEAD:$ref"
+            fi
           fi
           [[ "$(remote_sha refs/heads/dev)" == "$BASE_SHA" && "$(remote_sha "$ref")" == "$tip" ]]
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
