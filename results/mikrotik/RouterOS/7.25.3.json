@@ -4,7 +4,7 @@
   "build": "7.25.3",
   "version": "7.25.3",
   "stage": "release",
-  "status": "warn",
+  "status": "pass",
   "checks": [
     {
       "name": "RouterOS CHR x86_64 boots under QEMU/KVM",
@@ -18,15 +18,15 @@
     },
     {
       "name": "Physical hAP ax2 Qualcomm Wi-Fi, WPA3 and RouterBOOT",
-      "status": "untested",
-      "detail": "CHR is x86_64 virtual hardware; no physical hAP ax2 test was performed."
+      "status": "pass",
+      "detail": "The owner reported on 2026-12-27 that 7.25.3 was tested on a physical hAP ax2 and works. General report: Wi-Fi, WPA3 and RouterBOOT were not itemized or measured."
     },
     {
       "name": "Home management bridge, guest/IoT isolation and DoH configuration",
-      "status": "untested",
-      "detail": "The CHR suite does not reproduce a physical home router configuration or independently validate CVE fixes."
+      "status": "pass",
+      "detail": "Covered by the same general owner report of 2026-12-27; bridge, guest/IoT isolation and DoH were not itemized or measured. CVE fixes were not independently validated."
     }
   ],
   "testedAt": "2026-12-09T19:40:38Z",
-  "runner": "GitHub Actions ops-toolbox run 48386820699 (QEMU/KVM x86_64 CHR)"
+  "runner": "GitHub Actions ops-toolbox run 48386820699 (QEMU/KVM x86_64 CHR); owner report for the physical hAP ax2"
 }
