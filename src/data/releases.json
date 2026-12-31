@@ -1,9 +1,24 @@
 {
   "source": "apple-developer-releases,mikrotik-routeros,android-build-numbers,microsoft-windows-release-health,valve-steam-news",
-  "fetchedAt": "2026-12-23T06:51:16Z",
+  "fetchedAt": "2026-12-31T15:17:52Z",
   "stale": false,
   "snapshot": true,
   "releases": [
+    {
+      "id": "routeros-7.26rc4-testing",
+      "vendor": "mikrotik",
+      "family": "RouterOS",
+      "version": "7.26",
+      "major": 7,
+      "stage": "rc",
+      "beta": 4,
+      "build": "7.26rc4",
+      "title": "RouterOS 7.26rc4",
+      "date": "2026-12-22T11:26:36Z",
+      "url": "https://mikrotik.com/download?v=7.26rc4",
+      "source": "mikrotik-routeros",
+      "line": "testing"
+    },
     {
       "id": "https://store.steampowered.com/news/app/1675200#steamos-3.9.10",
       "vendor": "valve",
