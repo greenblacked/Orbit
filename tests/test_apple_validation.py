@@ -713,11 +713,15 @@ def test_main_writes_the_results_and_the_summary_and_exits_1_on_a_failure(
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     for name, value in ENVIRON.items():
         monkeypatch.setenv(name, value)
+    # A fixed snapshot, so a refresh of the bundled data cannot change the expected build.
+    snapshot = tmp_path / "releases.json"
+    snapshot.write_text(json.dumps(SNAPSHOT), "utf-8")
     tools = FakeTools()
     tools.macos = ("27.0.1", "26A434")
     monkeypatch.setattr(av, "run_command", tools)
     out = tmp_path / "out"
-    assert av.main(["--platform", "macOS", "--out", str(out), "--version", ""]) == 0
+    args = ["--out", str(out), "--snapshot", str(snapshot)]
+    assert av.main(["--platform", "macOS", *args, "--version", ""]) == 0
     doc = json.loads((out / "results" / "apple" / "macOS" / "26C62.json").read_text("utf-8"))
     assert doc["status"] == "untested" and "macOS 27.0.1 (26A434)" in doc["checks"][0]["detail"]
     assert doc["runner"].startswith("GitHub Actions orbit run 501 attempt 2 (")
@@ -734,7 +738,7 @@ def test_main_writes_the_results_and_the_summary_and_exits_1_on_a_failure(
     monkeypatch.setattr(av, "run_command", failing)
     targets = tmp_path / "targets.json"
     targets.write_text(json.dumps({"schema": 1, "targets": [TARGETS["targets"][0]]}), "utf-8")
-    code = av.main(["--platform", "iOS", "--out", str(out), "--targets", str(targets)])
+    code = av.main(["--platform", "iOS", *args, "--targets", str(targets)])
     assert code == 1
     assert "a \\| pipe" in (out / "summary.md").read_text("utf-8")
 
