@@ -170,6 +170,50 @@ for (const mismatch of ['candidate JSON', 'extra path', 'file mode', 'wrong pare
   });
 }
 
+test('rebuild an unproposed candidate the bot left on an older dev', (t) => {
+  const env = setup(t);
+  const first = env.run({ MOCK_CREATE: 'fail' });
+  assert.equal(first.status, 1);
+  const leftover = env.tip();
+  // dev moves on, and the vendors still give the same candidate.
+  const { git, seed, origin } = env;
+  git(seed, 'checkout', '-q', 'dev');
+  writeFileSync(join(seed, 'notes.txt'), 'later');
+  git(seed, 'add', '.');
+  git(seed, 'commit', '-qm', 'Later dev');
+  git(seed, 'push', '-q', origin, 'dev');
+  const moved = git(seed, 'rev-parse', 'HEAD');
+  const retry = env.run({ BASE_SHA: moved });
+  assert.equal(retry.status, 0, retry.stderr);
+  assert.match(retry.stdout, /Rebuilding .* its last commit was [0-9a-f]{40}/);
+  const rebuilt = env.tip();
+  assert.notEqual(rebuilt, leftover);
+  git(seed, 'fetch', '-q', origin, env.ref);
+  assert.equal(git(seed, 'rev-parse', 'FETCH_HEAD^'), moved);
+  assert.equal(readFileSync(env.log, 'utf8'), 'create\ncreate\n');
+});
+
+test('refuse to rebuild a leftover candidate that a person amended', (t) => {
+  const env = setup(t);
+  assert.equal(env.run({ MOCK_CREATE: 'fail' }).status, 1);
+  const { git, seed, origin, ref } = env;
+  git(seed, 'fetch', '-q', origin, ref);
+  git(seed, 'checkout', '-q', '--detach', 'FETCH_HEAD');
+  writeFileSync(join(seed, 'src/data/security.json'), '{"security":[{"id":"by hand"}]}');
+  git(seed, 'add', '.');
+  git(seed, 'commit', '-q', '--amend', '--no-edit');
+  git(seed, 'push', '-q', '--force', origin, 'HEAD:' + ref);
+  const amended = env.tip();
+  git(seed, 'checkout', '-q', 'dev');
+  writeFileSync(join(seed, 'notes.txt'), 'later');
+  git(seed, 'add', '.');
+  git(seed, 'commit', '-qm', 'Later dev');
+  git(seed, 'push', '-q', origin, 'dev');
+  const retry = env.run({ BASE_SHA: git(seed, 'rev-parse', 'HEAD') });
+  assert.equal(retry.status, 1, retry.stderr);
+  assert.equal(env.tip(), amended);
+});
+
 test('known disabled capability stops before pushing', (t) => {
   const env = setup(t);
   const run = env.run({ MOCK_CAPABILITY: 'false' });
